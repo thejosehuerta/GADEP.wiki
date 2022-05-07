@@ -1,7 +1,7 @@
 # Geospatial Analysis for Disaster Evacuation Planning Wiki
 Welcome to the wiki! Here you can find documentation on what you need to get started, and how everything works. 
 Visit the [main page](https://github.com/thejosehuerta/GADEP) of this repository to view quick demonstrations on what this project has to offer.
-Check out the links to the other pages that are most relevant to you or continue reading for more information regarding the project!
+Check out the links to the other pages that are most relevant to you or continue reading for more information about the project!
 
 # What Is The Geospatial Analysis for Disaster Evacuation Planning Project?
 This project is a Senior Design Capstone project assembled by [Dr. Joseph Louis](https://josephlouis.org/about/) and Oregon State University. The Senior Design Capstone program is a year-long course organized by the College of Electrical Engineering and Computer Science at Oregon State University where students are presented with various opportunities to design, implement, and promote unique and engaging projects sponsored by companies, businesses, and proposers/student clubs with personal projects.
