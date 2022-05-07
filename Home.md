@@ -1,5 +1,5 @@
 # Geospatial Analysis for Disaster Evacuation Planning Wiki
-Welcome to the wiki! Here you can find documentation on what you need to get started, and how everything works. 
+Welcome to the wiki! Here you can find documentation on what you need to get started and how everything works. 
 Visit the [main page](https://github.com/thejosehuerta/GADEP) of this repository to view quick demonstrations on what this project has to offer.
 Check out the links to the other pages that are most relevant to you or continue reading for more information about the project!
 
