@@ -13,14 +13,16 @@ The easiest way to get ArcGIS Pro is if you belong to an organization that alrea
 You can sign up for a [21-day free trial](https://www.esri.com/en-us/arcgis/products/arcgis-pro/trial) where you'll have access to ArcGIS Pro and its features.
 
 # Getting the GADEP Project On Your Machine
-To get everything this project has to offer, you'll have two options:
+To get the latest version of this project on your machine, you'll have two options:
 * Download the latest version of this project from a [Google Drive folder](https://drive.google.com/drive/folders/12v13t4WVgixJG5n1Jl2H6L8xsKX6weG_?usp=sharing)
 * Use git to pull the latest files as they're pushed to this repo
 
 ## Google Drive
 The simplest way to get the latest version of this project is by downloading the zip file from a publicly shared [Google Drive folder](https://drive.google.com/drive/folders/12v13t4WVgixJG5n1Jl2H6L8xsKX6weG_?usp=sharing). The version in this folder will contain the latest stable release.
 ## Git
-To use [git](https://git-scm.com/) to get the latest version of this project:
+You can use [git](https://git-scm.com/) to get the latest version of this project:
 1. First, [download](https://git-scm.com/downloads) the latest version of git.
-2. Git clone the repository
-   1. ![image](https://user-images.githubusercontent.com/44957830/167276732-2d190b95-5a60-417c-92f9-6cf38ecd7b75.png)
+2. Git clone the repository:
+   1. Copy this repository's URL.<p>
+     ![image](https://user-images.githubusercontent.com/44957830/167276732-2d190b95-5a60-417c-92f9-6cf38ecd7b75.png)
+   2. Open the command prompt/terminal to the directory you want to store this project (e.g., your (C:) Drive).
