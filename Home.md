@@ -9,7 +9,7 @@ This project is a Senior Design Capstone project assembled by [Dr. Joseph Louis]
 # Why Does This Project Exist?
 The recovery operations after a disaster are complex, time-consuming, and critical for a community to bounce back from the disaster. Unfortunately, the uncertain nature of disasters, along with the limited availability of resources, and competing operations, make it difficult for emergency managers to appropriately plan operations. These operations are further complicated by the spatial interdependency between infrastructure and recovery operations. For example, a damaged water pipeline cannot be repaired if the access roads are not cleared of debris. This project will analyze such interdependencies between networks using GIS and simulation modeling to identify vulnerabilities in communities and thus enable the suitable allocation of resources for their recovery.
 
-# Who Is Working On This Project?
+# Who Is a Part of This Project?
 <table style="padding:10px">
 <tr>
 <th>
