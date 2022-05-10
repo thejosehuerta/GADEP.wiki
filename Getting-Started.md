@@ -24,5 +24,14 @@ You can use [git](https://git-scm.com/) to get the latest version of this projec
 1. First, [download](https://git-scm.com/downloads) the latest version of git.
 2. Git clone the repository:
    1. Copy this repository's URL.<p>
-     ![image](https://user-images.githubusercontent.com/44957830/167276732-2d190b95-5a60-417c-92f9-6cf38ecd7b75.png)
-   2. Open the command prompt/terminal to the directory you want to store this project (e.g., your (C:) Drive).
+     ![image](https://user-images.githubusercontent.com/44957830/167691821-151471d5-8b43-450e-961d-b9ed049524aa.png)
+   2. Open your [command prompt/terminal](https://wiki.communitydata.science/Windows_terminal_navigation) to the directory you want to store this project (e.g., your (C:) Drive). <p>
+     ![image](https://user-images.githubusercontent.com/44957830/167693293-a4076c8c-a12b-4f3a-8703-a19cea292eb3.png)
+   3. Git clone the repository to our directory by typing the command `git clone https://github.com/thejosehuerta/GADEP.git`. <p>
+     ![image](https://user-images.githubusercontent.com/44957830/167694547-ba88a8f8-da95-4ddb-8a6f-814c2d34758d.png)
+   4. Press enter and you'll know it was a successful clone if it looks something like this (it should take a couple minutes to complete): <p>
+     ![image](https://user-images.githubusercontent.com/44957830/167694703-88266a4c-7fe5-4a68-948f-41c2e1c5237b.png)
+   5. Open your file explorer to your directory and find the repository. <p>
+     ![image](https://user-images.githubusercontent.com/44957830/167697065-4b4168db-b34a-4352-9f43-957ae97ad0ea.png)
+
+
