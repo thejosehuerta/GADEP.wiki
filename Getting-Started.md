@@ -21,7 +21,9 @@ To get the latest version of this project on your machine, you'll have two optio
 The simplest way to get the latest version of this project is by downloading the zip file from a publicly shared [Google Drive folder](https://drive.google.com/drive/folders/12v13t4WVgixJG5n1Jl2H6L8xsKX6weG_?usp=sharing). The version in this folder will contain the latest stable release.
 ## Git
 You can use [git](https://git-scm.com/) to get the latest version of this project:
+### Download Git
 1. First, [download](https://git-scm.com/downloads) the latest version of git.
+### Git Clone
 2. Git clone the repository:
    1. Copy this repository's URL.<p>
      ![image](https://user-images.githubusercontent.com/44957830/167691821-151471d5-8b43-450e-961d-b9ed049524aa.png)
@@ -29,9 +31,17 @@ You can use [git](https://git-scm.com/) to get the latest version of this projec
      ![image](https://user-images.githubusercontent.com/44957830/167693293-a4076c8c-a12b-4f3a-8703-a19cea292eb3.png)
    3. Git clone the repository to our directory by typing the command `git clone https://github.com/thejosehuerta/GADEP.git`. <p>
      ![image](https://user-images.githubusercontent.com/44957830/167694547-ba88a8f8-da95-4ddb-8a6f-814c2d34758d.png)
-   4. Press enter and you'll know it was a successful clone if it looks something like this (it should take a couple minutes to complete): <p>
+   4. Press `Enter' and you'll know it was a successful clone if it looks something like this (it should take a couple minutes to complete): <p>
      ![image](https://user-images.githubusercontent.com/44957830/167694703-88266a4c-7fe5-4a68-948f-41c2e1c5237b.png)
    5. Open your file explorer to your directory and find the repository. <p>
-     ![image](https://user-images.githubusercontent.com/44957830/167697065-4b4168db-b34a-4352-9f43-957ae97ad0ea.png)
-
+     ![image](https://user-images.githubusercontent.com/44957830/167699301-96876219-66d9-466d-ada5-b2f9cac1edff.png)
+### Git Pull
+3. Anytime after you git cloned the repository, you can git pull to get the latest changes with a simple command.
+   1. Open your command prompt/terminal to this repository. <p>
+     ![image](https://user-images.githubusercontent.com/44957830/167700712-b1bd2192-9434-4c78-82e5-bf7dbc96de8a.png)
+   2. git pull the repository by typing the command `git pull`. <p>
+     ![image](https://user-images.githubusercontent.com/44957830/167700830-9e6e8d2b-b996-47c9-a2ee-c03155ddd841.png)
+   3. Press `Enter` and you your result might vary.
+      1. If you already have the latest version of the project, you'll get an "Already up to date" message. <p>
+         ![image](https://user-images.githubusercontent.com/44957830/167701502-744d4e52-c143-4217-b4ed-761e8f9116a8.png)
 
