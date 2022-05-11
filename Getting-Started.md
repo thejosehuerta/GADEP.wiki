@@ -19,6 +19,10 @@ To get the latest version of this project on your machine, you'll have two optio
 
 ## Google Drive
 The simplest way to get the latest version of this project is by downloading the zip file from a publicly shared [Google Drive folder](https://drive.google.com/drive/folders/12v13t4WVgixJG5n1Jl2H6L8xsKX6weG_?usp=sharing). The version in this folder will contain the latest stable release.
+### Important:
+Don't download this repository as a zip file from GitHub. <p>
+![image](https://user-images.githubusercontent.com/44957830/167764046-996ad4ac-38cd-4cec-9857-ca5cea5ace6a.png) <p>
+There are unexpected issues that arise from doing this. Stick to the Google Drive folder or git.
 ## Git
 You can use [git](https://git-scm.com/) to get the latest version of this project:
 ### Download Git
