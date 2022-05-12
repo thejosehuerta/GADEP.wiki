@@ -18,19 +18,25 @@ Please refer to the [Official User Guide](https://clip.engr.oregonstate.edu/asse
 The data contained in the Fragility Database is the foundation for our project's calculations. <p>
 ![image](https://user-images.githubusercontent.com/44957830/168005148-f9b6e779-d320-49b8-8518-ebebfcb77d89.png) <p>
 ## Fragility Functions
-Each row in the Fragility Database is a unique fragility function with different attributes. The following is a screenshot taken from the "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)" report (which is the official report for the Fragility Database) which highlights the fields that were essential to our calculations: <p>
-![image](https://user-images.githubusercontent.com/44957830/168150190-3d06be32-69ac-4146-bf11-a122d56fc8bf.png)
+Each row in the Fragility Database is a unique fragility function. The fields and their values describe what kind of fragility function it is, and how it can be used. The following is a screenshot taken from the "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)" report (which is the official report for the Fragility Database) which highlights the fields that were essential to our calculations: <p>
+![image](https://user-images.githubusercontent.com/44957830/168175236-f01e246a-cfd5-48b5-a941-5f60e0587901.png)
 
 ### Fragility Probabilistic Distribution
 The fragility probabilistic distribution field contains the type of distribution each fragility function is. 
 #### Normal Distribution
-For our normal distribution fragility functions, we used the following Python function:
+For our normal distribution fragility functions, the following Python function is used:
 ```python
+# Returns a floating-point number
 def normal_cdf(IM, med, std) -> float:
     return (1 + math.erf((IM - float(med)) / math.sqrt(2) / float(std))) / 2
 ```
-This function comes from ["Probability Distributions with Python: Discrete & Continuous"](https://python.plainenglish.io/probability-distributions-with-python-discrete-continuous-1a11d7c8d717), a [Medium](https://medium.com/) post by Paul Apivat that goes over Normal as well as other distribution functions.
+This function comes from ["Probability Distributions with Python: Discrete & Continuous"](https://python.plainenglish.io/probability-distributions-with-python-discrete-continuous-1a11d7c8d717), a [Medium](https://medium.com/) post by Paul Apivat that goes over distribution functions.
 #### Lognormal 
-
-
+For our lognormal distribution fragility functions, the following Python function is used:
+```python
+# Returns a floating-point number
+def lognormal_cdf(IM, med, std) -> float:
+    return lognorm.cdf(IM, float(std), scale = exp(log(float(med))))
+```
+This function uses the lognorm function from the [scipy.stats.lognorm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.lognorm.html) Scipy API reference page.
 
