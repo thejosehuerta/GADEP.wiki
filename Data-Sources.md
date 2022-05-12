@@ -22,14 +22,15 @@ Each row in the Fragility Database is a unique fragility function with different
 ![image](https://user-images.githubusercontent.com/44957830/168150190-3d06be32-69ac-4146-bf11-a122d56fc8bf.png)
 
 ### Fragility Probabilistic Distribution
-The fragility probabilistic distribution field contains the type of distribution the fragility function is. 
-#### Normal Cumulative Distribution
+The fragility probabilistic distribution field contains the type of distribution each fragility function is. 
+#### Normal Distribution
 For our normal distribution fragility functions, we used the following Python function:
 ```python
-def normal_cdf(IM: float, med: float = 0, std: float = 1) -> float:
+def normal_cdf(IM, med, std) -> float:
     return (1 + math.erf((IM - float(med)) / math.sqrt(2) / float(std))) / 2
 ```
-This function comes from ["Probability Distributions with Python: Discrete & Continuous"](https://python.plainenglish.io/probability-distributions-with-python-discrete-continuous-1a11d7c8d717), a [Medium](https://medium.com/) post by Paul Apivat.
+This function comes from ["Probability Distributions with Python: Discrete & Continuous"](https://python.plainenglish.io/probability-distributions-with-python-discrete-continuous-1a11d7c8d717), a [Medium](https://medium.com/) post by Paul Apivat that goes over Normal as well as other distribution functions.
+#### Lognormal 
 
 
 
