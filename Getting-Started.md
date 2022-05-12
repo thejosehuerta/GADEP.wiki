@@ -53,7 +53,7 @@ You can use [git](https://git-scm.com/) to get the latest version of this projec
 
 # Opening the GADEP Project
 Whether through Google Drive or git, once you have the latest version of the project (and ArcGIS Pro installed), you can open it through your file explorer.
-1. Go to and open the `GADEP` folder on your machine. <p>
+1. Go to and open the `GADEP` folder on your machine. This will look different depending on where you stored it. <p>
 ![image](https://user-images.githubusercontent.com/44957830/167985531-ad632c74-3520-45c9-a8a3-e29a35442945.png) <p>
 2. Open the `Projects` folder. Then inside this folder, open the `GADEP` folder. The contents should look like this: <p>
 ![image](https://user-images.githubusercontent.com/44957830/167985756-1222c9dd-9427-4c0b-8391-916da82be248.png) <p>
