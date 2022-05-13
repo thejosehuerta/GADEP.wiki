@@ -4,7 +4,7 @@ This page lists the main sources we used to complete our project objectives (as 
 ## List of Sources
 ### Calculating Damage
 To calculate the type of damage to be expected after a specific earthquake magnitude, we used: 
-* [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#shapefiles)
+* [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#the-fragility-function-viewer)
 * [OHELP](https://ohelp.oregonstate.edu/)
 
 ### Shapefiles
@@ -19,7 +19,7 @@ Please refer to the [Official User Guide](https://clip.engr.oregonstate.edu/asse
 
 ## Fragility Database
 The data contained in the Fragility Database is the foundation for our project's calculations. <p>
-![image](https://user-images.githubusercontent.com/44957830/168005148-f9b6e779-d320-49b8-8518-ebebfcb77d89.png) <p>
+![image](https://user-images.githubusercontent.com/44957830/168207957-d0749c21-a3c8-4230-9f0a-4aa0c768c2e8.png) <p>
 **Note:** The Fragility Database contains data from regions around the world. For the scope of this project, we only focused on the regions that contained the USA. <p>
 ![image](https://user-images.githubusercontent.com/44957830/168203149-d8cee617-9365-4ad4-aa9e-25deda713382.png)
 
@@ -34,11 +34,18 @@ The fragility probabilistic distribution field contains the type of distribution
 * Discrete
 * Other
 
+<p>
+
+Each of these functions return an **exceedance probability (EP) value**. These values determine the probability a specific damage state has of occurring in the event of a disaster. These values can then be a part of a graph which result in a curve, hence the term "fragility curve". <p>
+![image](https://user-images.githubusercontent.com/44957830/168207638-300e0638-a2f5-4f00-9bec-b183a0c2a8f2.png)
+
 #### Parameters
 Furthermore, each fragility distribution function takes in the same **three parameters**:
 * `IM` (Intensity Measure)
 * `med` (Median)
 * `std` (Standard Deviation)
+
+
 #### Normal Distribution
 For our normal distribution fragility functions, the following Python function is used:
 ```python
@@ -47,6 +54,7 @@ def normal_cdf(IM, med, std) -> float:
     return (1 + math.erf((IM - float(med)) / math.sqrt(2) / float(std))) / 2
 ```
 This function comes from ["Probability Distributions with Python: Discrete & Continuous"](https://python.plainenglish.io/probability-distributions-with-python-discrete-continuous-1a11d7c8d717), a [Medium](https://medium.com/) post by Paul Apivat that goes over distribution functions.
+
 #### Lognormal 
 For our lognormal distribution fragility functions, the following Python function is used:
 ```python
@@ -55,4 +63,8 @@ def lognormal_cdf(IM, med, std) -> float:
     return lognorm.cdf(IM, float(std), scale = exp(log(float(med))))
 ```
 This function uses the lognorm function from the [scipy.stats.lognorm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.lognorm.html) Scipy API reference page.
+
+#### Discrete
+
+#### Other/Polynomials
 
