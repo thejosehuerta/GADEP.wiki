@@ -39,11 +39,6 @@ The fragility probabilistic distribution field contains the type of distribution
 Each of these functions return an **exceedance probability (EP) value**. These values determine the probability a specific damage state has of occurring in the event of a disaster. These values can then be a part of a graph which result in a curve, hence the term "fragility curve". <p>
 ![image](https://user-images.githubusercontent.com/44957830/168207638-300e0638-a2f5-4f00-9bec-b183a0c2a8f2.png)
 
-#### Parameters
-Furthermore, each fragility distribution function takes in the same **three parameters**:
-* `IM` (Intensity Measure)
-* `med` (Median)
-* `std` (Standard Deviation)
 
 
 #### Normal Distribution
@@ -68,3 +63,9 @@ This function uses the lognorm function from the [scipy.stats.lognorm](https://d
 
 #### Other/Polynomials
 
+
+#### Parameters
+Furthermore, each fragility distribution function takes in the same **three parameters**:
+* `IM` (Intensity Measure)
+* `med` (Median)
+* `std` (Standard Deviation)
