@@ -86,7 +86,15 @@ def discrete(IM, med, std):
     # Utilize this interpolation function with the IM as an argument to calculate and return the EP value 
     return linearInterpolation(IM)
 ```
-This function is different from our Normal and Lognormal functions. For discrete distributions in the Fragility Database, the `med` and `std` parameters are strings of values concatenated together.  where the median acts as the IM values (e.g. PGA), and the std acts as the EP values (the values we want). However, since these are fixed values and we want to be able to use any value we want as the IM, we'll use linear interpolation to calculate the EP values that we don't know.
+For discrete fragility probabilistic distribution functions in the Fragility Database, the `med` and `std` parameters will be strings of values concatenated together, e.g.: <p>
+```python
+med = "0.15 0.25 0.35 0.45 0.55 0.65 0.75 0.85 0.95 1.05 1.25"
+std = "0.083 0.125 0.177 0.266 0.369 0.479 0.599 0.698 0.786 0.864 0.937"
+```
+
+
+
+where the median acts as the IM values (e.g. PGA), and the std acts as the EP values (the values we want). However, since these are fixed values and we want to be able to use any value we want as the IM, we'll use linear interpolation to calculate the EP values that we don't know.
 More on linear interpolation: https://www.statology.org/linear-interpolation-python/
 #### Other/Polynomials
 
