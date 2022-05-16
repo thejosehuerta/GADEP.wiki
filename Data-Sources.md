@@ -2,7 +2,7 @@
 This page lists the main sources we used to complete our project objectives (as described on the [front page of this repository](https://github.com/thejosehuerta/GADEP#what-this-project-does)) and outlines how we used each one. <p>
 
 ## List of Sources
-### Calculating Damage
+### Calculations
 To calculate the type of damage to be expected after a specific earthquake magnitude, we used: 
 * [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#the-fragility-function-viewer)
 * [OHELP](https://ohelp.oregonstate.edu/)
@@ -19,16 +19,21 @@ Please refer to the [Official User Guide](https://clip.engr.oregonstate.edu/asse
 
 ## Fragility Database
 The data contained in the Fragility Database is the foundation for our project's calculations. <p>
-![image](https://user-images.githubusercontent.com/44957830/168207957-d0749c21-a3c8-4230-9f0a-4aa0c768c2e8.png) <p>
-**Note:** The Fragility Database contains data from regions around the world. For the scope of this project, we only focused on the regions that contained the USA. <p>
-![image](https://user-images.githubusercontent.com/44957830/168203149-d8cee617-9365-4ad4-aa9e-25deda713382.png)
+| ![image](https://user-images.githubusercontent.com/44957830/168207957-d0749c21-a3c8-4230-9f0a-4aa0c768c2e8.png "The Fragility Database") | 
+|:--:| 
+| ***Figure 1:*** *The Fragility Database* |
+
+**Note:** The Fragility Database contains data from regions around the world. For the scope of this project, we only focused on the regions that contained the USA. 
 
 ## Fragility Functions
-Each row in the Fragility Database is a unique fragility function. The fields and their values describe what kind of fragility function it is, and how it can be used. The following is a screenshot taken from the "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)" report (which is the official report for the Fragility Database) which highlights the fields that were essential to our calculations: <p>
-![image](https://user-images.githubusercontent.com/44957830/168175236-f01e246a-cfd5-48b5-a941-5f60e0587901.png)
+Each row in the Fragility Database is a unique fragility function. The fields and their values describe what kind of fragility function it is, and how it can be used. The following is a screenshot taken from the "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)" report (the official report for the Fragility Database) which highlights the fields that were essential to our calculations:
+| ![image](https://user-images.githubusercontent.com/44957830/168175236-f01e246a-cfd5-48b5-a941-5f60e0587901.png "Fragility Database Fields") | 
+|:--:| 
+| ***Figure 2:*** *Fragility Database fields* |
 
 ### Fragility Probabilistic Distribution
-The fragility probabilistic distribution field contains the type of distribution each fragility function is. There are **four different types of fragility distribution functions** in the Fragility Database:
+The fragility probabilistic distribution field contains the type of probability distribution each fragility function is. A probability distribution is a mathematical function that gives the probabilities of occurrence of different possible outcomes for an experiment. In our case, the experiment is a disaster event, i.e., an earthquake, and the outcomes are the possible damage states an infrastructure will sustain, i.e., its fragility. <p>
+There are **four different types of fragility probabilistic distribution functions** in the Fragility Database:
 * Normal
 * Lognormal
 * Discrete
@@ -36,13 +41,13 @@ The fragility probabilistic distribution field contains the type of distribution
 
 <p>
 
-Each of these functions return an **exceedance probability (EP) value**. These values determine the probability a specific damage state has of occurring in the event of a disaster. These values can then be a part of a graph which result in a curve, hence the term "fragility curve". <p>
-![image](https://user-images.githubusercontent.com/44957830/168207638-300e0638-a2f5-4f00-9bec-b183a0c2a8f2.png)
+Each of these functions return an **exceedance probability (EP) value**. These values determine the probability a specific damage state has of occurring in the event of a disaster. These values can then be a part of a graph which result in a curve, hence the term "fragility curve".
+| ![image](https://user-images.githubusercontent.com/44957830/168207638-300e0638-a2f5-4f00-9bec-b183a0c2a8f2.png "Lognormal Curve") | 
+|:--:| 
+| ***Figure 3:*** *Lognormal fragility curve graph for damage states slight, moderate, extensive, and complete* |
 
-
-
-#### Normal Distribution
-For our normal distribution fragility functions, the following Python function is used:
+#### Normal
+For our normal fragility probabilistic distribution functions, the following Python function is used:
 ```python
 # Returns a floating-point number
 def normal_cdf(IM, med, std) -> float:
@@ -51,7 +56,7 @@ def normal_cdf(IM, med, std) -> float:
 This function comes from ["Probability Distributions with Python: Discrete & Continuous"](https://python.plainenglish.io/probability-distributions-with-python-discrete-continuous-1a11d7c8d717), a [Medium](https://medium.com/) post by Paul Apivat that goes over distribution functions.
 
 #### Lognormal 
-For our lognormal distribution fragility functions, the following Python function is used:
+For our lognormal fragility probabilistic distribution functions, the following Python function is used:
 ```python
 # Returns a floating-point number
 def lognormal_cdf(IM, med, std) -> float:
@@ -60,11 +65,33 @@ def lognormal_cdf(IM, med, std) -> float:
 This function uses the lognorm function from the [scipy.stats.lognorm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.lognorm.html) Scipy API reference page.
 
 #### Discrete
+For our discrete fragility probabilistic distribution functions, the following Python function is used:
+```python
+# Returns a floating-point number
+def discrete(IM, med, std):
+    # First, convert med and std to individual arrays containing floats
+    x = [float(num) for num in med.split()]
+    y = [float(num) for num in std.split()]
 
+    # If the IM value we choose is less than the first element in the x array (which should be the smallest one by default),
+    # then linear interpolation will fail. 
+    # We can get around this by defaulting the IM value to that first element. 
+    if IM < x[0]:
+        IM = x[0]
+
+    # Use interpolate function to take in float arrays and develop a function.
+    # The fill_value is set to “extrapolate”, which means we can calculate points outside the data range.
+    linearInterpolation = interpolate.interp1d(x, y, fill_value='extrapolate')
+
+    # Utilize this interpolation function with the IM as an argument to calculate and return the EP value 
+    return linearInterpolation(IM)
+```
+This function is different from our Normal and Lognormal functions. For discrete distributions in the Fragility Database, the `med` and `std` parameters are strings of values concatenated together.  where the median acts as the IM values (e.g. PGA), and the std acts as the EP values (the values we want). However, since these are fixed values and we want to be able to use any value we want as the IM, we'll use linear interpolation to calculate the EP values that we don't know.
+More on linear interpolation: https://www.statology.org/linear-interpolation-python/
 #### Other/Polynomials
 
 
-#### Parameters
+### Parameters
 Furthermore, each fragility distribution function takes in the same **three parameters**:
 * `IM` (Intensity Measure)
 * `med` (Median)
