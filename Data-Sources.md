@@ -62,13 +62,13 @@ For our lognormal fragility probabilistic distribution functions, the following 
 def lognormal_cdf(IM, med, std) -> float:
     return lognorm.cdf(IM, float(std), scale = exp(log(float(med))))
 ```
-This function uses the lognorm function from the [scipy.stats.lognorm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.lognorm.html) Scipy API reference page.
+This function uses the `lognorm` function from the [scipy.stats.lognorm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.lognorm.html) Scipy API reference page.
 
 #### Discrete
 For our discrete fragility probabilistic distribution functions, the following Python function is used:
 ```python
 # Returns a floating-point number
-def discrete(IM, med, std):
+def discrete(IM, med, std) -> float:
     # First, convert med and std to individual arrays containing floats
     x = [float(num) for num in med.split()]
     y = [float(num) for num in std.split()]
@@ -86,17 +86,47 @@ def discrete(IM, med, std):
     # Utilize this interpolation function with the IM as an argument to calculate and return the EP value 
     return linearInterpolation(IM)
 ```
-For discrete fragility probabilistic distribution functions in the Fragility Database, the `med` and `std` parameters will be strings of values concatenated together, e.g.: <p>
+For discrete fragility probabilistic distribution functions in the Fragility Database, the `med` and `std` parameters will be strings consisting of different values increasing linearly, e.g.: <p>
 ```python
 med = "0.15 0.25 0.35 0.45 0.55 0.65 0.75 0.85 0.95 1.05 1.25"
 std = "0.083 0.125 0.177 0.266 0.369 0.479 0.599 0.698 0.786 0.864 0.937"
 ```
+As opposed to our normal and lognormal functions, **our EP values are already known** for our discrete fragility functions. They are the values in the `std` parameter. As for the `med` parameter, it will contain the known `IM` values. Both these parameters will contain the same number of values and increase linearly. Placing these values on a graph with the `std` EP values on the Y-axis and the `med` IM values on the X-axis, we get our fragility curve.
+| ![image](https://user-images.githubusercontent.com/44957830/168725902-f32053d1-2034-412d-ab00-7f450c38fd84.png "Discrete Curve") | 
+|:--:| 
+| ***Figure 4:*** *Discrete fragility curve graph for damage state minor, and a point selected* |
+
+However, what if we want to calculate an EP value with an IM value that is not in either of these parameters? In this case, the `interpolate.interp1d` function from the [scipy.interpolate.interp1d](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp1d.html) Scipy API reference page lets us calculate the EP values we don't know using linear interpolation. 
+
+#### Other
+For our other fragility probabilistic distribution functions, the following Python function is used:
+```python
+def polynomial(IM, polynomial, IMDesc, D = 1) -> float:
+    # Cast D parameter to string and wrap it in parentheses.
+    # Some formulas use log, therefore, we want to make sure the D parameter is wrapped in parentheses.
+    D = "(" + str(D) + ")"
+
+    # Store the new string with the updated IM value in a temporary variable
+    temp = str(polynomial).replace(IMDesc, str(IM)).replace("D", D).replace("^", "**")
+    # Evaluate and return the calculated value.
+    return eval(temp) 
+```
+In the Fragility Database, any fragility function that is not normal, lognormal, or discrete, is a **polynomial function**. These functions already exist in the Fragility Database as strings under the `Fragility_polynomial` field.
+| ![image](https://user-images.githubusercontent.com/44957830/168729996-9055f825-eeaa-4325-ad33-38a065b70062.png "Fragility_polynomial field") | 
+|:--:| 
+| ***Figure 5:*** *Fragility_polynomial field* |
+
+Polynomial fragility functions were **unused** in the scope of this project due to the fact that they only applied to buried pipelines and we didn't have any shapefiles for them. However, the function is set up to work in the event they are added to this project. <p>
+
+Basically, We take the polynomial value (which is a string) as a parameter. It will have one or both of the following:
+* IM Description (e.g., `PGA`, `PGV`, etc.)
+* `D` (Buried pipeline diameter)
+
+What we do is, using the `.replace` function, replace these variables with the actual values we want to plug into the polynomial. Then, we use the `eval` function to evaluate this string as Python code and then we get our EP value.
 
 
 
-where the median acts as the IM values (e.g. PGA), and the std acts as the EP values (the values we want). However, since these are fixed values and we want to be able to use any value we want as the IM, we'll use linear interpolation to calculate the EP values that we don't know.
-More on linear interpolation: https://www.statology.org/linear-interpolation-python/
-#### Other/Polynomials
+
 
 
 ### Parameters
