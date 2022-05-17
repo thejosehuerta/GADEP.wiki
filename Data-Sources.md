@@ -42,7 +42,7 @@ There are **four different types of fragility probabilistic distribution functio
 
 <p>
 
-Each of these functions return an **exceedance probability (EP) value**. These values determine the probability a specific damage state has of occurring in the event of a disaster. These values can then be a part of a graph which result in a curve, hence the term "fragility curve".
+These functions return an **exceedance probability (EP) value**. These values determine the probability a specific damage state has of occurring in the event of a disaster. These values can then be a part of a graph which result in a curve, hence the term "fragility curve".
 | ![image](https://user-images.githubusercontent.com/44957830/168207638-300e0638-a2f5-4f00-9bec-b183a0c2a8f2.png "Lognormal Curve") | 
 |:--:| 
 | ***Figure 3:*** *Lognormal fragility curve graph for damage states slight, moderate, extensive, and complete* |
@@ -117,16 +117,31 @@ In the Fragility Database, any fragility function that is not normal, lognormal,
 |:--:| 
 | ***Figure 5:*** *Fragility_polynomial field* |
 
-Polynomial fragility functions were **unused** in the scope of this project due to the fact that they only applied to buried pipelines and we didn't have any shapefiles for them. However, the function is set up to work in the event they are added to this project. <p>
+Polynomial fragility functions were **unused** in the scope of this project due to the fact that they **only applied to buried pipelines** and we didn't have any shapefiles for them. However, the Python function is set up to work in the event they are added to this project. <p>
 
 Basically, We take the polynomial value (which is a string) as a parameter. It will have one or both of the following:
 * IM Description (e.g., `PGA`, `PGV`, etc.)
 * `D` (Buried pipeline diameter)
 
-What we do is, using the `.replace` function, replace these variables with the actual values we want to plug into the polynomial. Then, we use the `eval` function to evaluate this string as Python code and then we get our EP value.
+What we do is, using the `.replace` function, replace these variables with the actual values we want to plug into the polynomial. Then, we use the `eval` function to evaluate this string as Python code and then we get the value we want. <p>
+Polynomial functions will **not return an EP value**. Instead, the value returned will be a **repair rate**. These are located in the `Fragility_description` field and there will be two different kinds:
+* Repairs/1000ft
+* Repairs/Km
+
+| ![image](https://user-images.githubusercontent.com/44957830/168885692-3be9749f-b9af-44c8-82e6-871ae0510120.png "Polynomial Line") | 
+|:--:| 
+| ***Figure 6:*** *Polynomial line graph showing Repairs/1000ft repair rate* |
 
 ### Parameters
 Each fragility probabilistic distribution functions takes in one or all of the following **three parameters**:
 * `IM` (Intensity Measure)
 * `med` (Median)
 * `std` (Standard Deviation)
+
+#### IM (Intensity Measure)
+In the Fragility Database, there are **six different intensity measures**:
+* PGA (Peak Ground Acceleration)
+* PGD (Peak Ground Displacement)
+
+
+
