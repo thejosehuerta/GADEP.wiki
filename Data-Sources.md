@@ -18,7 +18,8 @@ The feature layers (points and shapes) shown on our map are shapefiles retrieved
 Please refer to the [Official User Guide](https://clip.engr.oregonstate.edu/assets/User_manual_bgs_MSA_v1.pdf) for more information about the Fragility Function Viewer. <p>
 
 ## Fragility Database
-The data contained in the Fragility Database is the foundation for our project's calculations. <p>
+The data contained in the Fragility Database is the foundation for our project's calculations. 
+To view this data in a csv or Excel format, find it in our [Fragility Database Google Drive Folder](https://drive.google.com/drive/folders/1Y6QlVzwulOj9FQoYz813MgzWl5Nnzzhf?usp=sharing). <p>
 | ![image](https://user-images.githubusercontent.com/44957830/168207957-d0749c21-a3c8-4230-9f0a-4aa0c768c2e8.png "The Fragility Database") | 
 |:--:| 
 | ***Figure 1:*** *The Fragility Database* |
@@ -26,7 +27,7 @@ The data contained in the Fragility Database is the foundation for our project's
 **Note:** The Fragility Database contains data from regions around the world. For the scope of this project, we only focused on the regions that contained the USA. 
 
 ## Fragility Functions
-Each row in the Fragility Database is a unique fragility function. The fields and their values describe what kind of fragility function it is, and how it can be used. The following is a screenshot taken from the "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)" report (the official report for the Fragility Database) which highlights the fields that were essential to our calculations:
+Each row in the Fragility Database is a unique fragility function. The fields and their values describe what kind of fragility function it is, and how it can be used. The following is a screenshot taken from "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)", the official report for the Fragility Database, which highlights the fields that were essential to our calculations:
 | ![image](https://user-images.githubusercontent.com/44957830/168175236-f01e246a-cfd5-48b5-a941-5f60e0587901.png "Fragility Database Fields") | 
 |:--:| 
 | ***Figure 2:*** *Fragility Database fields* |
@@ -124,13 +125,8 @@ Basically, We take the polynomial value (which is a string) as a parameter. It w
 
 What we do is, using the `.replace` function, replace these variables with the actual values we want to plug into the polynomial. Then, we use the `eval` function to evaluate this string as Python code and then we get our EP value.
 
-
-
-
-
-
 ### Parameters
-Furthermore, each fragility distribution function takes in the same **three parameters**:
+Each fragility probabilistic distribution functions takes in one or all of the following **three parameters**:
 * `IM` (Intensity Measure)
 * `med` (Median)
 * `std` (Standard Deviation)
