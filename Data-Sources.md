@@ -160,11 +160,11 @@ To get access to the PGA values in Oregon, [OHELP](https://ohelp.oregonstate.edu
 As seen in **Figure 8**, each soil map will have a legend that illustrates what PGA values to expect in a specific region on the map. 
 
 #### Median & Standard Deviation
-The median is a measure of central tendency that gives an indication of the average value of a distribution of figures. Standard deviation is a widely used measurement of variability used in statistics that shows how much variation there is from the average<sup>[3](https://assessment.tki.org.nz/Using-evidence-for-learning/Working-with-data/Concepts/Mean-median-and-standard-deviation)</sup>.
+In the Fragility Database, the median and standard deviation values are already given.
 
 
 ***
 # References
 1. [Probability distribution](https://en.wikipedia.org/wiki/Probability_distribution)
 2. [Peak ground acceleration](https://en.wikipedia.org/wiki/Peak_ground_acceleration)
-3. [Mean, median, and standard deviation](https://assessment.tki.org.nz/Using-evidence-for-learning/Working-with-data/Concepts/Mean-median-and-standard-deviation)
+
