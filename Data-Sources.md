@@ -19,7 +19,7 @@ Please refer to the [Official User Guide](https://clip.engr.oregonstate.edu/asse
 
 ## Fragility Database
 The data contained in the Fragility Database is the foundation for our project's calculations. 
-To view this data in a csv or Excel format, find it in our [Fragility Database Google Drive Folder](https://drive.google.com/drive/folders/1Y6QlVzwulOj9FQoYz813MgzWl5Nnzzhf?usp=sharing). <p>
+To view this data in a csv or Excel format, find it in our [Fragility Database Google Drive folder](https://drive.google.com/drive/folders/1Y6QlVzwulOj9FQoYz813MgzWl5Nnzzhf?usp=sharing). <p>
 | ![image](https://user-images.githubusercontent.com/44957830/168207957-d0749c21-a3c8-4230-9f0a-4aa0c768c2e8.png "The Fragility Database") | 
 |:--:| 
 | ***Figure 1:*** *The Fragility Database* |
@@ -33,7 +33,7 @@ Each row in the Fragility Database is a unique fragility function. The fields an
 | ***Figure 2:*** *Fragility Database fields* |
 
 ### Fragility Probabilistic Distribution
-The fragility probabilistic distribution field contains the type of probability distribution each fragility function is. A probability distribution is a mathematical function that gives the probabilities of occurrence of different possible outcomes for an experiment. In our case, the experiment is a disaster event, i.e., an earthquake, and the outcomes are the possible damage states an infrastructure will sustain, i.e., its fragility. <p>
+The fragility probabilistic distribution field contains the type of probability distribution each fragility function is. A probability distribution is a mathematical function that gives the probabilities of occurrence of different possible outcomes for an experiment<sup>[1]</sup>. In our case, the experiment is a disaster event, i.e., an earthquake, and the outcomes are the possible damage states an infrastructure will sustain, i.e., its fragility. <p>
 There are **four different types of fragility probabilistic distribution functions** in the Fragility Database:
 * Normal
 * Lognormal
@@ -142,6 +142,27 @@ Each fragility probabilistic distribution functions takes in one or all of the f
 In the Fragility Database, there are **six different intensity measures**:
 * PGA (Peak Ground Acceleration)
 * PGD (Peak Ground Displacement)
+* PGV (Peak Ground Velocity)
+* Return Period
+* Sa (Spectral Acceleration)
+* Wind Speed
+
+While our Python functions are set up to accept any intensity measure value, for the scope of this project, **we only had access to PGA values**. 
+
+#### PGA (Peak Ground Acceleration)
+During an earthquake, the ground shakes and experiences acceleration. This acceleration is not a measure of the total energy (magnitude, or size) of an earthquake, but rather of how hard the earth shakes at a given geographic point. Thus, peak ground acceleration is the maximum ground acceleration at these points. <p>
+To get access to the PGA values in Oregon, [OHELP](https://ohelp.oregonstate.edu/) provides four different [soil maps](https://en.wikipedia.org/wiki/Soil_map), each one for a specific earthquake magnitude.
+
+| ![image](https://user-images.githubusercontent.com/44957830/169162501-4de73254-75f2-476f-81e2-689a59c934c7.png "CSZ Multi-Scenario PGA Option") | ![image](https://user-images.githubusercontent.com/44957830/169162789-bfdacb29-1347-481f-bc32-26e72e36b323.png "8.1 Magnitude Soil Map")|
+|:--:|:--:|
+| ***Figure 7:*** *OHELP PGA Option* | ***Figure 8:*** *2D 8.1 earthquake magnitude soil map*|
+
+As seen in **Figure 8**, each soil map will have a legend that illustrates what PGA values to expect in a specific region on the map. 
+
+#### Median & Standard Deviation
+The median is a measure of central tendency that gives an indication of the average value of a distribution of figures. Standard deviation is a widely used measurement of<sup>3</sup>
 
 
-
+***
+# References
+1. fdfdf
