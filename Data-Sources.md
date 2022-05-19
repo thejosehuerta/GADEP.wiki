@@ -28,7 +28,8 @@ To view this data in a csv or Excel format, find it in our [Fragility Database G
 
 ## Fragility Functions
 Each row in the Fragility Database is a unique fragility function. The fields and their values describe what kind of fragility function it is, and how it can be used. The following is a screenshot taken from "[Defining Appropriate Fragility Functions for Oregon](https://app.box.com/s/vkq345sz5rvyd49k9nnjhvu907fqnkb8)", the official report for the Fragility Database, which highlights the fields that were essential to our calculations:
-| ![image](https://user-images.githubusercontent.com/44957830/168175236-f01e246a-cfd5-48b5-a941-5f60e0587901.png "Fragility Database Fields") | 
+
+| ![image](https://user-images.githubusercontent.com/44957830/169211353-c26c1194-d002-478d-8391-79b48a2c069b.png "Fragility Database Fields") | 
 |:--:| 
 | ***Figure 2:*** *Fragility Database fields* |
 
@@ -160,8 +161,76 @@ To get access to the PGA values in Oregon, [OHELP](https://ohelp.oregonstate.edu
 As seen in **Figure 8**, each soil map will have a legend that illustrates what PGA values to expect in a specific region on the map. 
 
 #### Median & Standard Deviation
-In the Fragility Database, the median and standard deviation values are already given.
+In the Fragility Database, the median and standard deviation values are already given. A single fragility function can have up to five different median and standard deviation values depending on the number of damage states it has. 
 
+### Damage States
+A damage state is the specific state of damage an infrastructure will be in after an earthquake of a specific magnitude. When we calculate an EP value, we are calculating the probability a specific damage state has of occurring. Therefore, given an earthquake magnitude, we can figure out what kind of damage is to be expected on different infrastructures, and the exact probability that kind of damage has of occurring. <p>
+In the Fragility Database, a single fragility function can have up to five different damage states. Each damage state is calculated using the correct fragility probabilistic distribution function using the PGA value at the infrastructure's coordinates as the `IM` parameter, and the damage state's median and standard deviation values as the `med` and `std` parameters, respectively. This means that if a single fragility function has five different damage states, five different damage states will be calculated along with their respective EP values. <p>
+To avoid misinterpretation, we can follow an example on how to calculate the damage states for a single bridge. 
+#### Calculating Damage States Example
+Let's say we have a bridge in Seaside, Oregon, and we want to calculate the damage states of it in the event of an earthquake magnitude of 9.0. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/169205594-c6a65443-4c17-4467-8403-1b979676a5db.png "Seaside, Oregon Bridge") | 
+|:--:| 
+| ***Figure 9:*** *Satellite image of a bridge in Seaside, OR* |
+
+1. First, we need to know what fragility probabilistic distribution function to use. In the Fragility Database, there is a `Fragility_no` field that acts as an index for every fragility function in the database. For this specific bridge, we are using fragility function number **639**. <br>
+![image](https://user-images.githubusercontent.com/44957830/169206223-dc5114ca-1612-4d03-ab2f-af7fe7f14dad.png) <p>
+Looking at this fragility function in the Fragility Function Viewer, we can see that we'll be using the **lognormal** fragility probabilistic distribution function. <br>
+![image](https://user-images.githubusercontent.com/44957830/169206554-97b7a70b-6561-4d61-9f3d-b1b19990632a.png)
+2. Next, we prepare our parameters. First is our `IM` parameter. This value will not be present in the Fragility Database. This value will be the PGA value at this bridge's coordinates in the event of an earthquake magnitude of 9.0. Provided by OHELP, this value is `0.392129`.
+3. Then, in the `No_of_damage_state` field, we see that there are **four different damage states** for this fragility function. <br>
+![image](https://user-images.githubusercontent.com/44957830/169211808-913b4779-20c3-48e1-987f-5ea57395ef10.png) <p>
+In the Fragility Database, these damage states and their respective median and standard deviation values will be separated into different columns. <br>
+![image](https://user-images.githubusercontent.com/44957830/169216288-cf14b54f-e5af-461e-8d1d-39832f9bee1e.png)
+4. Now, we have everything we need to plug into our Python lognormal function. We can visualize our parameters and values in a table (our PGA value does not change because our bridge's coordinates do not change):
+
+   | Damage State | `med` | `std` | `IM` (PGA)|
+   | ------------ | ----- | ----- | -------- |
+   | Slight       | 0.286 | 0.132 | 0.392129 |
+   | Moderate     | 0.537 | 0.212 | 0.392129 |
+   | Extensive    | 0.71  | 0.312 | 0.392129 |
+   | Complete     | 1.167 | 0.622 | 0.392129 |
+   
+5. Lastly, we use our lognormal Python function to calculate and print the EP value for each damage state.
+   ```python
+   # --------------------------------------------------------------------
+   # Lognormal Fragility Probabilistic Distribution Function 
+   # --------------------------------------------------------------------
+   def lognormal_cdf(IM, med, std) -> float:
+       return lognorm.cdf(IM, float(std), scale = exp(log(float(med))))
+
+   # PGA value at bridge's coordinates in the event of an earthquake
+   # magnitude of 9.0.
+   IM = 0.392129
+
+   # Calculate Slight Damage
+   print(lognormal_cdf(IM, 0.286, 0.132))
+
+   # Calculate Moderate Damage
+   print(lognormal_cdf(IM, 0.537, 0.212))
+
+   # Calculate Extensive Damage
+   print(lognormal_cdf(IM, 0.71, 0.132))
+
+   # Calculate Complete Damage
+   print(lognormal_cdf(IM, 1.167, 0.622))
+   ```
+   Running these functions, we end up with the following EP values:
+
+   | Damage State | EP        |
+   | ------------ | --------- |
+   | Slight       | 0.9915965 |
+   | Moderate     | 0.0690302 |
+   | Extensive    | 0.0000034 |
+   | Complete     | 0.0397686 |
+
+   Each EP value is the probability of that specific damage occurring. <p> 
+   Basically, in the event of an earthquake magnitude of 9.0, this specific bridge in Seaside, OR has a:
+      * 99% chance of being slightly damaged, 
+      * 6% chance of bring moderately damaged,
+      * 0.00034% chance of being extensively damaged,
+      * 3% chance of being completely damaged.
 
 ***
 # References
