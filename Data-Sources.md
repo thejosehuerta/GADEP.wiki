@@ -125,7 +125,7 @@ Basically, We take the polynomial value (which is a string) as a parameter. It w
 * `D` (Buried pipeline diameter)
 
 What we do is, using the `.replace` function, replace these variables with the actual values we want to plug into the polynomial. Then, we use the `eval` function to evaluate this string as Python code and then we get the value we want. <p>
-Polynomial functions will **not return an EP value**. Instead, the value returned will be a **repair rate**. These are located in the `Fragility_description` field and there will be two different kinds:
+Polynomial functions **will not return an EP value**. Instead, the value returned will be a **repair rate**. These are located in the `Fragility_description` field and there will be two different kinds:
 * Repairs/1000ft
 * Repairs/Km
 
