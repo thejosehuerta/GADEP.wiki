@@ -183,7 +183,7 @@ Looking at this fragility function in the Fragility Function Viewer, we can see 
 ![image](https://user-images.githubusercontent.com/44957830/169211808-913b4779-20c3-48e1-987f-5ea57395ef10.png) <p>
 In the Fragility Database, these damage states and their respective median and standard deviation values will be separated into different columns. <br>
 ![image](https://user-images.githubusercontent.com/44957830/169216288-cf14b54f-e5af-461e-8d1d-39832f9bee1e.png)
-4. Now, we have everything we need to plug into our Python lognormal function. We can visualize our parameters and values in a table (our PGA value does not change because our bridge's coordinates do not change):
+4. Now we have everything we need to plug into our Python lognormal function. We can visualize our parameters and values in a table (our PGA value does not change because our bridge's coordinates do not change):
 
    | Damage State | `med` | `std` | `IM` (PGA)|
    | ------------ | ----- | ----- | -------- |
