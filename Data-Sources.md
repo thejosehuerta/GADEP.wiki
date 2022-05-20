@@ -310,7 +310,7 @@ For this project, the points and shapes seen on the map are from the following s
 * ODOT
 
 ## OHELP
-As stated in the [thought process](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/_edit#thought-process) of estimating PGA values, we used the OHELP server to get access to the bridges in Oregon. 
+As stated in the [thought process](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#thought-process) of estimating PGA values, we used the OHELP server to get access to the bridges in Oregon. 
 
 | ![image](https://user-images.githubusercontent.com/44957830/169621837-6a18ccf2-cdd8-4908-8f3f-eb1ab6703b4c.png "Bridges in Seaside, OR") | 
 |:--:| 
