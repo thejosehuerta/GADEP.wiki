@@ -5,7 +5,7 @@ This page lists the main sources we used to complete our project objectives (as 
 ### Calculations
 To calculate the type of damage to be expected after a specific earthquake magnitude, we used: 
 * [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#the-fragility-function-viewer)
-* [OHELP](https://ohelp.oregonstate.edu/)
+* [OHELP](https://ohelp.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#OHELP)
 
 ### Shapefiles
 The feature layers (points and shapes) shown on our map are shapefiles retrieved from:
@@ -246,7 +246,7 @@ OHELP provides a Bridge Damage Assessment tool that lets us know what kind of da
 | ***Figure 10:*** *OHELP Bridge Damage Assessment Option* | ***Figure 11:*** *Damaged bridges in Seaside, OR after earthquake magnitude 9.0*|
 
 As shown in **Figures 10 and 11**, in the event of an earthquake magnitude of 9.0, we can expect some bridges in Seaside, OR to be slightly damaged and extensively damaged. <p>
-Furthermore, selecting one of these points, we can view its attributes which include the already calculated EP values for each damage state and the [PGA](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#pga-peak-ground-acceleration) value.
+Furthermore, selecting one of these points, we can view its attributes which include the already calculated EP values for each damage state and the [PGA](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#pga-peak-ground-acceleration) value.
 
 | ![image](https://user-images.githubusercontent.com/44957830/169596491-7367a216-691f-494a-a094-4cf9570ae3bc.png "Bridge Attributes") | 
 |:--:| 
@@ -258,7 +258,7 @@ To better understand this problem and its solution, we can follow an overview of
 ### Objective
 We want to use fragility functions in the Fragility Database to calculate what kind of damage is to be expected on specific infrastructures in the event of an earthquake.
 ### Problem
-In order to calculate an infrastructure's damage states and their EP values, we need to know the infrastructure's intensity measure at its geographic point. This intensity measure can be any of the [six intensity measures](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#im-intensity-measure) in the Fragility Database. However, the Fragility Database does not specify which intensity measure to use, nor its value. Thus, a damage state cannot be calculated.
+In order to calculate an infrastructure's damage states and their EP values, we need to know the infrastructure's intensity measure at its geographic point. This intensity measure can be any of the [six intensity measures](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#im-intensity-measure) in the Fragility Database. However, the Fragility Database does not specify which intensity measure to use, nor its value. Thus, a damage state cannot be calculated.
 ### Thought Process
 OHELP provides a [User Manual](https://ohelp.oregonstate.edu/User_Manual_V8_20200604.pdf), where towards the end it has a tutorial on how to connect to its data server, thus giving access to all of its shapefiles and their attribute data. <p>
 Connecting to this server using ArcGIS Pro and accessing the bridges, we can see that, for every bridge, there is a PGA value for specific earthquake magnitudes.
@@ -294,11 +294,38 @@ Therefore, there will be **four different** PGA values for every bridge, one for
 The last step in this thought process was the realization that we can simply find the shortest geographical distance between any infrastructure and the nearest bridge. Then, take their PGA values.
 
 ### Solution
-To actually transfer the PGA values from the `Bridges` attribute table (as shown in **Figure 15**), to any infrastructure, we ended up creating a copy of the merged table, cutting out the fields we didn't need and exported it as an Excel table in our [PGA Values folder](https://github.com/thejosehuerta/GADEP/tree/main/PGA%20Values) located in this repository. 
+To actually transfer the PGA values from the `Bridges` attribute table (as shown in **Figure 15**) to any infrastructure, we ended up creating a copy of the merged table, cutting out the fields we didn't need and exported it as an Excel table in our [PGA Values folder](https://github.com/thejosehuerta/GADEP/tree/main/PGA%20Values) located in this repository. 
 
 | ![image](https://user-images.githubusercontent.com/44957830/169618258-108728fa-3a56-46b5-99fe-e2a22aff8f1e.png "BridgePGAs Excel Table") | 
 |:--:| 
 | ***Figure 16:*** *BridgePGAs Excel table* |
+
+Then, using the [`read_excel`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html?highlight=read_excel#pandas.read_excel) function from the [pandas](https://pandas.pydata.org/) library, we can read the `BridgePGAs` Excel table within a Python script that also allows us to perform the shortest distance calculation and transfer the right PGA values. <p>
+For the code to this, and an explanation on how the calculations are performed, visit the [PreparationForDisasterImpact tool page]().
+
+# Shapefiles
+For this project, the points and shapes seen on the map are from the following sources:
+* OHELP
+* Geofabrik
+* ODOT
+
+## OHELP
+As stated in the [thought process](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/_edit#thought-process) of estimating PGA values, we used the OHELP server to get access to the bridges in Oregon. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/169621837-6a18ccf2-cdd8-4908-8f3f-eb1ab6703b4c.png "Bridges in Seaside, OR") | 
+|:--:| 
+| ***Figure 17:*** *Bridges in Seaside, OR from OHELP in ArcGIS Pro* |
+
+## Geofabrik
+[Geofabrik](https://www.geofabrik.de/geofabrik/geofabrik.html) is a service that provides geodata from around the world, to the world. This geodata comes from [OpenStreetMap (OSM)](https://www.geofabrik.de/geofabrik/openstreetmap.html), which is a [map of the world](https://www.openstreetmap.org/#map=16/44.6280/-123.1158&layers=G), similar to [Google Maps](https://www.google.com/maps/@44.580864,-123.2994304,14z), but with data added and edited by the general public. <p>
+For our project, we downloaded [OSM data for the state of Oregon](https://download.geofabrik.de/north-america/us/oregon.html).
+
+| ![image](https://user-images.githubusercontent.com/44957830/169622706-aba31ded-29de-4155-bdf4-ed2d0bf734b3.png "OSM Data in ArcGIS Pro") | 
+|:--:| 
+| ***Figure 18:*** *OSM data in ArcGIS Pro* |
+
+As shown in **Figure 18**, OSM provides a large variety of data (the icons and colors were added in ArcGIS Pro), ranging from points and shapes of specific buildings like schools and gas stations, and even different land use shapes like parks and industrial areas. <p>
+
 
 ***
 # References
