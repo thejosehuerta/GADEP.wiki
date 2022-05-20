@@ -34,7 +34,7 @@ Each row in the Fragility Database is a unique fragility function. The fields an
 | ***Figure 2:*** *Fragility Database fields* |
 
 ### Fragility Probabilistic Distribution
-The fragility probabilistic distribution field contains the type of probability distribution each fragility function is. A probability distribution is a mathematical function that gives the probabilities of occurrence of different possible outcomes for an experiment<sup>[1](https://en.wikipedia.org/wiki/Probability_distribution)</sup>. In our case, the experiment is a disaster event, i.e., an earthquake, and the outcomes are the possible damage states an infrastructure will sustain, i.e., its fragility. <p>
+The fragility probabilistic distribution field contains the type of probability distribution each fragility function is. A probability distribution is a mathematical function that gives the probabilities of occurrence of different possible outcomes for an experiment<sup>[[1]](https://en.wikipedia.org/wiki/Probability_distribution)</sup>. In our case, the experiment is a disaster event, i.e., an earthquake, and the outcomes are the possible damage states an infrastructure will sustain, i.e., its fragility. <p>
 There are **four different types of fragility probabilistic distribution functions** in the Fragility Database:
 * Normal
 * Lognormal
@@ -151,7 +151,7 @@ In the Fragility Database, there are **six different intensity measures**:
 While our Python functions are set up to accept any intensity measure value, for the scope of this project, **we only had access to PGA values**. 
 
 #### PGA (Peak Ground Acceleration)
-During an earthquake, the ground shakes and experiences acceleration. This acceleration is not a measure of the total energy (magnitude, or size) of an earthquake, but rather of how hard the earth shakes at a given geographic point. Thus, peak ground acceleration is the maximum ground acceleration at these points<sup>[2](https://en.wikipedia.org/wiki/Peak_ground_acceleration)</sup>. <p>
+During an earthquake, the ground shakes and experiences acceleration. This acceleration is not a measure of the total energy (magnitude, or size) of an earthquake, but rather of how hard the earth shakes at a given geographic point. Thus, peak ground acceleration is the maximum ground acceleration at these points<sup>[[2]](https://en.wikipedia.org/wiki/Peak_ground_acceleration)</sup>. <p>
 To get access to the PGA values in Oregon, [OHELP](https://ohelp.oregonstate.edu/) provides four different [soil maps](https://en.wikipedia.org/wiki/Soil_map), each one for a specific earthquake magnitude.
 
 | ![image](https://user-images.githubusercontent.com/44957830/169162501-4de73254-75f2-476f-81e2-689a59c934c7.png "CSZ Multi-Scenario PGA Option") | ![image](https://user-images.githubusercontent.com/44957830/169162789-bfdacb29-1347-481f-bc32-26e72e36b323.png "8.1 Magnitude Soil Map")|
@@ -181,9 +181,9 @@ Looking at this fragility function in the Fragility Function Viewer, we can see 
 2. Next, we prepare our parameters. First is our `IM` parameter. This value will not be present in the Fragility Database. This value will be the PGA value at this bridge's coordinates in the event of an earthquake magnitude of 9.0. Provided by OHELP, this value is `0.392129`.
 3. Then, in the `No_of_damage_state` field, we see that there are **four different damage states** for this fragility function. <br>
 ![image](https://user-images.githubusercontent.com/44957830/169211808-913b4779-20c3-48e1-987f-5ea57395ef10.png) <p>
-In the Fragility Database, these damage states and their respective median and standard deviation values will be separated into different columns. <br>
+In the Fragility Database, these damage states and their respective median and standard deviation values will be separated into different columns. For this fragility function, `Damage_state_1` is the _Slight_ damage state, `Damage_state_2` is the _Moderate_ damage state, etc. <br>
 ![image](https://user-images.githubusercontent.com/44957830/169216288-cf14b54f-e5af-461e-8d1d-39832f9bee1e.png)
-4. Now we have everything we need to plug into our Python lognormal function, and we can visualize our parameters and values in a table (our PGA value does not change because our bridge's coordinates do not change):
+4. Now we have everything we need to plug into our Python lognormal function. We can visualize our parameters and values in a table (our PGA value does not change because our bridge's coordinates do not change):
 
    | Damage State | `med` | `std` | `IM` (PGA)|
    | ------------ | ----- | ----- | -------- |
@@ -226,14 +226,83 @@ In the Fragility Database, these damage states and their respective median and s
    | Complete     | 0.0397686 |
 
    Each EP value is the probability of that specific damage occurring. <p> 
-   Basically, in the event of an earthquake magnitude of 9.0, this specific bridge in Seaside, OR has a:
+   Thus, in the event of an earthquake magnitude of 9.0, this specific bridge in Seaside, OR has a:
       * 99% chance of being slightly damaged, 
       * 6% chance of being moderately damaged,
       * 0.00034% chance of being extensively damaged,
       * 3% chance of being completely damaged.
 
+# OHELP
+The [Oregon Hazard Explorer for Lifelines Program (OHELP)](https://ohelp.oregonstate.edu/) is a web-GIS tool to aid engineers in acquiring most recent available seismic data and assessing earthquake hazards in Oregon<sup>[[3]](https://cascadia.oregonstate.edu/)</sup>. <p>
+For our project, we used OHELP to:
+* Estimate PGA values for other infrastructures 
+* Retrieve shapefiles for bridges in Oregon
+
+## Estimating PGA Values
+OHELP provides a Bridge Damage Assessment tool that lets us know what kind of damage to expect on bridges after an earthquake of a specific magnitude.
+
+| ![image](https://user-images.githubusercontent.com/44957830/169589577-f4e3419e-a994-4b7b-aa9f-644ba2cc6f40.png "CSZ Multi-Scenario Bridge Damage Option") | ![image](https://user-images.githubusercontent.com/44957830/169590316-3886123a-0500-47d1-b46c-7919388a8109.png "OHELP bridges in Seaside, OR") |
+|:--:|:--:|
+| ***Figure 10:*** *OHELP Bridge Damage Assessment Option* | ***Figure 11:*** *Damaged bridges in Seaside, OR after earthquake magnitude 9.0*|
+
+As shown in **Figures 10 and 11**, in the event of an earthquake magnitude of 9.0, we can expect some bridges in Seaside, OR to be slightly damaged and extensively damaged. <p>
+Furthermore, selecting one of these points, we can view its attributes which include the already calculated EP values for each damage state and the [PGA](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#pga-peak-ground-acceleration) value.
+
+| ![image](https://user-images.githubusercontent.com/44957830/169596491-7367a216-691f-494a-a094-4cf9570ae3bc.png "Bridge Attributes") | 
+|:--:| 
+| ***Figure 12:*** *Bridge attributes showing EP and PGA values* |
+
+However, OHELP **does not** provide this damage assessment for **other** types of infrastructures. Therefore, it will not have any PGA (or any other intensity measure) data for other infrastructures. This is a problem because in order to calculate damage states and their corresponding EP values, every infrastructure will need to have some kind of intensity measure value as a part of its attributes. <p>
+**We solved this by** getting access to the bridges from OHELP. Every bridge has their own PGA values specific to its geographic point. In order to estimate the PGA values for other infrastructures, we simply calculated the geographic distance from the infrastructure to the nearest bridge. Then, we simply took that bridge's PGA values. Subsequently, any infrastructure can take the nearest bridge's PGA values and continue with the process of calculating a damage state and its corresponding EP value after an earthquake.  <p>
+To better understand this problem and its solution, we can follow an overview of the process:
+### Objective
+We want to use fragility functions in the Fragility Database to calculate what kind of damage is to be expected on specific infrastructures in the event of an earthquake.
+### Problem
+In order to calculate an infrastructure's damage states and their EP values, we need to know the infrastructure's intensity measure at its geographic point. This intensity measure can be any of the [six intensity measures](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#im-intensity-measure) in the Fragility Database. However, the Fragility Database does not specify which intensity measure to use, nor its value. Thus, a damage state cannot be calculated.
+### Thought Process
+OHELP provides a [User Manual](https://ohelp.oregonstate.edu/User_Manual_V8_20200604.pdf), where towards the end it has a tutorial on how to connect to its data server, thus giving access to all of its shapefiles and their attribute data. <p>
+Connecting to this server using ArcGIS Pro and accessing the bridges, we can see that, for every bridge, there is a PGA value for specific earthquake magnitudes.
+
+| ![image](https://user-images.githubusercontent.com/44957830/169606492-d54c5974-a489-47df-acb4-a13d88489edf.png "ArcGIS Pro Bridge Attribute Table") | 
+|:--:| 
+| ***Figure 13:*** *ArcGIS Pro attribute table with PGA values highlighted* |
+
+**Figure 13** shows the attribute table for feature layer `M90_09_Hazus_Bridges_Fragility`, where:
+* `M90` is an abbreviation for _Magnitude 9.0_,
+* `09` is the _index number_ for this feature layer on the OHELP server,
+* `Hazus_Bridges_Fragility` is the type of _Bridge Damage Assessment option_ we chose as shown in **Figure 10**.
+
+The PGA values are highlighted and specific to not only the geographic point for each bridge, but for the chosen earthquake magnitude as well (in this case, 9.0). <p>
+
+From the OHELP server, we can see that there is a feature layer for each earthquake magnitude available.
+
+| ![image](https://user-images.githubusercontent.com/44957830/169610061-1c65b037-eef5-4d5c-ae9e-35666f6a5a46.png) | 
+|:--:| 
+| ***Figure 14:*** *M81-M90 attribute table tabs* |
+
+There is only data for **four** different earthquake magnitudes:
+* 8.1
+* 8.4
+* 8.7
+* 9.0
+
+Therefore, there will be **four different** PGA values for every bridge, one for each earthquake magnitude. We can merge these four different attribute tables to have all four PGA values in only one attribute table.
+| ![image](https://user-images.githubusercontent.com/44957830/169610442-c3df93d3-a836-45f9-b1b3-3c9004d71793.png "Merged Bridges Attribute Table") | 
+|:--:| 
+| ***Figure 15:*** *Merged bridge attribute table with all four PGA fields* |
+
+The last step in this thought process was the realization that we can simply find the shortest geographical distance between any infrastructure and the nearest bridge. Then, take their PGA values.
+
+### Solution
+To actually transfer the PGA values from the `Bridges` attribute table (as shown in **Figure 15**), to any infrastructure, we ended up creating a copy of the merged table, cutting out the fields we didn't need and exported it as an Excel table in our [PGA Values folder](https://github.com/thejosehuerta/GADEP/tree/main/PGA%20Values) located in this repository. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/169618258-108728fa-3a56-46b5-99fe-e2a22aff8f1e.png "BridgePGAs Excel Table") | 
+|:--:| 
+| ***Figure 16:*** *BridgePGAs Excel table* |
+
 ***
 # References
 1. [Probability distribution](https://en.wikipedia.org/wiki/Probability_distribution)
 2. [Peak ground acceleration](https://en.wikipedia.org/wiki/Peak_ground_acceleration)
+3. [Cascadia Lifelines Program (CLiP)](https://cascadia.oregonstate.edu/)
 
