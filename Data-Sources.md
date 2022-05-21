@@ -9,7 +9,7 @@ To calculate the type of damage to be expected after a specific earthquake magni
 
 ### Shapefiles
 The feature layers (points and shapes) shown on our map are shapefiles retrieved from:
-* [OHELP](https://ohelp.oregonstate.edu/) [🔗] (https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#ohelp-1)
+* [OHELP](https://ohelp.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#ohelp-1)
 * [Geofabrik](https://download.geofabrik.de/north-america/us/oregon.html) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#geofabrik)
 * [ODOT](https://www.oregon.gov/odot/Data/Pages/GIS-Data.aspx) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#odot)
 
