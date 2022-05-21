@@ -9,9 +9,9 @@ To calculate the type of damage to be expected after a specific earthquake magni
 
 ### Shapefiles
 The feature layers (points and shapes) shown on our map are shapefiles retrieved from:
-* [OHELP](https://ohelp.oregonstate.edu/)
-* [Geofabrik](https://download.geofabrik.de/north-america/us/oregon.html)
-* [ODOT](https://www.oregon.gov/odot/Data/Pages/GIS-Data.aspx)
+* [OHELP](https://ohelp.oregonstate.edu/) [🔗] (https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#ohelp-1)
+* [Geofabrik](https://download.geofabrik.de/north-america/us/oregon.html) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#geofabrik)
+* [ODOT](https://www.oregon.gov/odot/Data/Pages/GIS-Data.aspx) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#odot)
 
 # The Fragility Function Viewer
 [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) is a web-based user interface for the [Cascadia Lifelines Program (CLiP)](https://cascadia.oregonstate.edu/) Fragility Function Database. This database consists of fragility functions (or fragility curves) which exhibit the conditional probability of failure for a component or a system. Basically, the "fragility" can be defined as "the quality of being easily broken or damaged". <p>
