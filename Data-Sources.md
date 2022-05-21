@@ -253,7 +253,7 @@ Furthermore, selecting one of these points, we can view its attributes which inc
 | ***Figure 12:*** *Bridge attributes showing EP and PGA values* |
 
 However, OHELP **does not** provide this damage assessment for **other** types of infrastructures. Therefore, it will not have any PGA (or any other intensity measure) data for other infrastructures. This is a problem because in order to calculate damage states and their corresponding EP values, every infrastructure will need to have some kind of intensity measure value as a part of its attributes. <p>
-**We solved this by** getting access to the bridges from OHELP. Every bridge has their own PGA values specific to its geographic point. In order to estimate the PGA values for other infrastructures, we simply calculated the geographic distance from the infrastructure to the nearest bridge. Then, we simply took that bridge's PGA values. Subsequently, any infrastructure can take the nearest bridge's PGA values and continue with the process of calculating a damage state and its corresponding EP value after an earthquake.  <p>
+**We solved this by** getting access to the bridges from OHELP. Every bridge has their own PGA values specific to its geographic point. In order to estimate the PGA values for other infrastructures, we simply calculated the geographic distance from the infrastructure to the nearest bridge. Then, we simply transferred that bridge's PGA values to the infrastructure's attributes. While these other infrastructures won't have 100% accurate PGA values, this process can be done programmatically. As a result, we can both save a lot of time and have accurately enough PGA values. <p>
 To better understand this problem and its solution, we can follow an overview of the process:
 ### Objective
 We want to use fragility functions in the Fragility Database to calculate what kind of damage is to be expected on specific infrastructures in the event of an earthquake.
@@ -291,7 +291,7 @@ Therefore, there will be **four different** PGA values for every bridge, one for
 |:--:| 
 | ***Figure 15:*** *Merged bridge attribute table with all four PGA fields* |
 
-The last step in this thought process was the realization that we can simply find the shortest geographical distance between any infrastructure and the nearest bridge. Then, take their PGA values.
+The last step in this thought process was the realization that we can simply find the shortest geographical distance between any infrastructure and the nearest bridge. Then, transfer the bridge's PGA values to the infrastructure.
 
 ### Solution
 To actually transfer the PGA values from the `Bridges` attribute table (as shown in **Figure 15**) to any infrastructure, we ended up creating a copy of the merged table, cutting out the fields we didn't need and exported it as an Excel table in our [PGA Values folder](https://github.com/thejosehuerta/GADEP/tree/main/PGA%20Values) located in this repository. 
@@ -305,9 +305,9 @@ For the code to this, and an explanation on how the calculations are performed, 
 
 # Shapefiles
 For this project, the points and shapes seen on the map are from the following sources:
-* OHELP
-* Geofabrik
-* ODOT
+* [OHELP](https://ohelp.oregonstate.edu/)
+* [Geofabrik](https://download.geofabrik.de/north-america/us/oregon.html)
+* [ODOT](https://www.oregon.gov/odot/Data/Pages/GIS-Data.aspx)
 
 ## OHELP
 As stated in the [thought process](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#thought-process) of estimating PGA values, we used the OHELP server to get access to the bridges in Oregon. 
@@ -325,10 +325,24 @@ For our project, we downloaded [OSM data for the state of Oregon](https://downlo
 | ***Figure 18:*** *OSM data in ArcGIS Pro* |
 
 As shown in **Figure 18**, OSM provides a large variety of data (the icons and colors were added in ArcGIS Pro), ranging from points and shapes of specific buildings like schools and gas stations, and even different land use shapes like parks and industrial areas. <p>
+Geofabrik also provides an [**extremely useful guide**](https://download.geofabrik.de/osm-data-in-gis-formats-free.pdf) on how its data is structured. 
 
+## ODOT
+The [Oregon Department of Transportation (ODOT)](https://www.oregon.gov/odot/Pages/index.aspx) provides a [variety of maps and GIS products](https://www.oregon.gov/odot/Data/Pages/Maps.aspx) to meet the needs of statewide transportation planning, infrastructure, and engineering. <p>
+For our project, we used the `or_trans_network_public.gdb` file from ODOT's GIS Data [Transportation Network](https://www.oregon.gov/odot/Data/Pages/GIS-Data.aspx#transportationNetwork) section. This shapefile provides the roads of Oregon. 
 
-***
-# References
+| ![image](https://user-images.githubusercontent.com/44957830/169663475-a815b039-465a-4023-a6e7-2437f732fa3e.png "ODOT Roads") | 
+|:--:| 
+| ***Figure 19:*** *ODOT roads as lines with arrows* |
+
+## ArcGIS Online
+To view all of this data in a map using [ArcGIS Online](https://www.esri.com/en-us/arcgis/products/arcgis-online/overview), visit our team's [GADEP Oregon Coast Data](https://osugisci.maps.arcgis.com/home/item.html?id=0d2a188813274a3e9d4afbab8cff6213) page. <p>
+One thing to note is that the data on our ArcGIS Online is different than the raw data provided by the sources listed above. For example: 
+* Some of the OSM data was cut out due it being too large,
+* Our version of the OSM data will contain a `County` column that specifies which Oregon county each asset belongs to,
+* Our ODOT roads will contain extra fields. A [spatial join](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/spatial-join.htm) analysis was performed to join OSM's version of Oregon's roads, resulting in our ODOT feature layer having fields like `maxspeed` (which denotes the max speed for a particular road), and `oneway` (which denotes whether or not a road is a one way). 
+
+# Citations
 1. [Probability distribution](https://en.wikipedia.org/wiki/Probability_distribution)
 2. [Peak ground acceleration](https://en.wikipedia.org/wiki/Peak_ground_acceleration)
 3. [Cascadia Lifelines Program (CLiP)](https://cascadia.oregonstate.edu/)
