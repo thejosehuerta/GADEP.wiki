@@ -27,7 +27,7 @@ The Contents pane lists the elements in the layout: maps, groups, feature layers
 
 ## Catalog & Other Panes
 The Catalog pane lists items that belong to the project, such as databases, servers, toolboxes, geodatabases, folder connections, etc. <p>
-This section of ArcGIS Pro is unique as it can contain individual panes for different functions, e.g. the Geoprocessing pane.
+This section of ArcGIS Pro is unique as it can contain multiple panes.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170188871-acc3b894-62ed-401e-97a2-05979e3e85f0.png "Catalog Pane") | ![image](https://user-images.githubusercontent.com/44957830/170188461-fe191296-9337-4ee8-9f98-e0c54489b0c6.png "Geoprocessing Pane") |
 |:--:|:--:|  
