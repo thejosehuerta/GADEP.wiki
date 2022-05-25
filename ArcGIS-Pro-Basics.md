@@ -114,10 +114,6 @@ For more information on each toolbox and their scripts, follow the links provide
 ### Databases
 In ArcGIS Pro it's possible to connect to different databases and create [geodatabases](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/what-is-a-geodatabase-.htm). <p>
 In this project, we have **four** geodatabases, each with their own purpose:
-* GADEP.gdb
-* Infrastructures.gdb
-* NetworkAnalysis.gdb
-* TransportationNetwork.gdb
 
 | ![image](https://user-images.githubusercontent.com/44957830/170383831-690afebd-ac9b-4d25-8ff2-a3d32a2ff205.png "Geodatabases") | 
 |:--:| 
