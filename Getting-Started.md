@@ -1,4 +1,4 @@
-This page goes over the requirements necessary to run and access this project on your machine.
+This page goes over the requirements necessary to run this project and how to access it on your machine.
 
 # Requirements 
 To run this project, you will need:
