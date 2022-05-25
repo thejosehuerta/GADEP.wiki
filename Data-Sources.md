@@ -1,12 +1,12 @@
 This page lists the main sources we used to complete our project objectives (as described on the [front page of this repository](https://github.com/thejosehuerta/GADEP#what-this-project-does)) and outlines how we used each one. <p>
 
-## List of Sources
-### Calculations
+# List of Sources
+## Calculations
 To calculate the type of damage to be expected after a specific earthquake magnitude, we used: 
 * [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#the-fragility-function-viewer)
 * [OHELP](https://ohelp.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#OHELP)
 
-### Shapefiles
+## Shapefiles
 The feature layers (points and shapes) shown on our map are shapefiles retrieved from:
 * [OHELP](https://ohelp.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#ohelp-1)
 * [Geofabrik](https://download.geofabrik.de/north-america/us/oregon.html) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#geofabrik)
