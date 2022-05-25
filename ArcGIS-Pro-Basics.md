@@ -5,9 +5,10 @@ For an actual tutorial, please visit the [official getting started page](https:/
 There are **three** main sections to ArcGIS Pro:
 1. Ribbon
 2. Contents pane
-3. Catalog & other panes
+3. Map
+4. Catalog & other panes
 
-| ![image](https://user-images.githubusercontent.com/44957830/170187383-3e83c046-2dbf-4602-8117-fc83aeaac41b.png "ArcGIS Pro Interface") | 
+| ![image](https://user-images.githubusercontent.com/44957830/170358847-8bb67413-d826-423f-b9b4-bceb32fbe76d.png "ArcGIS Pro Interface") | 
 |:--:| 
 | ***Figure 1:*** *ArcGIS Pro interface* |
 
@@ -25,13 +26,29 @@ The Contents pane lists the elements in the layout: maps, groups, feature layers
 |:--:| 
 | ***Figure 3:*** *Contents pane* |
 
+## Map
+The Map section will contain the map that will display any icons, shapes, colors, lines, text, etc. There can be more than one map to a project, however, in this map, we are sticking to one. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/170359347-28832219-bb19-44f6-88a9-445b9fb89cac.png "ArcGIS Pro Map") | 
+|:--:| 
+| ***Figure 4:*** *ArcGIS Pro map with icons* |
+
+It is also possible to change the type of map that is shown by changing the basemap. To change the basemap:
+1. Click on the Map tab
+2. Click on Basemap
+3. Select basemap
+
+| ![image](https://user-images.githubusercontent.com/44957830/170360287-233bb67b-7bdc-4975-80b0-0db6b2f4d1a6.png "Change Basemap") | 
+|:--:| 
+| ***Figure 5:*** *Steps to change basemap* |
+
 ## Catalog & Other Panes
 The Catalog pane lists items that belong to the project, such as databases, servers, toolboxes, geodatabases, folder connections, etc. <p>
 This section of ArcGIS Pro is unique as it can contain multiple panes.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170188871-acc3b894-62ed-401e-97a2-05979e3e85f0.png "Catalog Pane") | ![image](https://user-images.githubusercontent.com/44957830/170188461-fe191296-9337-4ee8-9f98-e0c54489b0c6.png "Geoprocessing Pane") |
 |:--:|:--:|  
-| ***Figure 4:*** *Catalog pane* | ***Figure 5:*** *Geoprocessing pane* |
+| ***Figure 6:*** *Catalog pane* | ***Figure 5:*** *Geoprocessing pane* |
 
 # GADEP Project
 This project will require the use of all three sections. The most used panes will be the:
@@ -46,7 +63,7 @@ The Contents pane in this project will contain two groups you can expand:
 
 | ![image](https://user-images.githubusercontent.com/44957830/170347674-a2366b9d-36ae-46ea-8b27-01c077098b21.png "Content Pane Groups") | 
 |:--:| 
-| ***Figure 6:*** *Contents pane groups* |
+| ***Figure 7:*** *Contents pane groups* |
 
 ### Infrastructures
 The Infrastructures group will contain the infrastructure [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database). When a feature layer is compatible with the Fragility Database, it means it can be used in the [DisasterImpactTool](). To know what makes a feature layer compatible, visit the [PreparationForDisasterImpact tool page](). <p>
@@ -54,13 +71,13 @@ Each feature layer contains a legend illustrating what color and shape to expect
 
 | ![image](https://user-images.githubusercontent.com/44957830/170350164-f48be000-4796-4603-8c1e-462914d3f715.png "Infrastructures Legend") | 
 |:--:| 
-| ***Figure 7:*** *Infrastructure feature layers* |
+| ***Figure 8:*** *Infrastructure feature layers* |
 
 Clicking on one of these points on the map will produce a pop-up window specifying the attributes of the point. This includes the damage state, EP value, the earthquake magnitude, and more. 
 
 | ![image](https://user-images.githubusercontent.com/44957830/170351939-f08e62b8-6123-4526-8373-83cbf32e3644.png "Pop-up Window") | 
 |:--:| 
-| ***Figure 8:*** *Pop-up window* |
+| ***Figure 9:*** *Pop-up window* |
 
 As of now, we only have **four** different infrastructures compatible with the Fragility Database:
 * Bridges
@@ -74,7 +91,7 @@ Expanding each feature layer will present different icons, shapes, and colors. E
 
 | ![image](https://user-images.githubusercontent.com/44957830/170355518-0c15352a-e76a-4c14-9cb2-11c8d39d8dea.png "ATM Class") | 
 |:--:| 
-| ***Figure 9:*** *Points of interest icon selected showing it's in the ATM class* | 
+| ***Figure 10:*** *Points of interest icon selected showing it's in the ATM class* | 
 
 ## Catalog Pane
 
