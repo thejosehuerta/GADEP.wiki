@@ -48,7 +48,7 @@ This section of ArcGIS Pro is unique as it can contain multiple panes.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170188871-acc3b894-62ed-401e-97a2-05979e3e85f0.png "Catalog Pane") | ![image](https://user-images.githubusercontent.com/44957830/170188461-fe191296-9337-4ee8-9f98-e0c54489b0c6.png "Geoprocessing Pane") |
 |:--:|:--:|  
-| ***Figure 6:*** *Catalog pane* | ***Figure 5:*** *Geoprocessing pane* |
+| ***Figure 6:*** *Catalog pane* | ***Figure 7:*** *Geoprocessing pane* |
 
 # GADEP Project
 This project will require the use of all three sections. The most used panes will be the:
@@ -63,7 +63,7 @@ The Contents pane in this project will contain two groups you can expand:
 
 | ![image](https://user-images.githubusercontent.com/44957830/170347674-a2366b9d-36ae-46ea-8b27-01c077098b21.png "Content Pane Groups") | 
 |:--:| 
-| ***Figure 7:*** *Contents pane groups* |
+| ***Figure 8:*** *Contents pane groups* |
 
 ### Infrastructures
 The Infrastructures group will contain the infrastructure [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database). When a feature layer is compatible with the Fragility Database, it means it can be used in the [DisasterImpactTool](). To know what makes a feature layer compatible, visit the [PreparationForDisasterImpact tool page](). <p>
@@ -71,13 +71,13 @@ Each feature layer contains a legend illustrating what color and shape to expect
 
 | ![image](https://user-images.githubusercontent.com/44957830/170350164-f48be000-4796-4603-8c1e-462914d3f715.png "Infrastructures Legend") | 
 |:--:| 
-| ***Figure 8:*** *Infrastructure feature layers* |
+| ***Figure 9:*** *Infrastructure feature layers* |
 
 Clicking on one of these points on the map will produce a pop-up window specifying the attributes of the point. This includes the damage state, EP value, the earthquake magnitude, and more. 
 
 | ![image](https://user-images.githubusercontent.com/44957830/170351939-f08e62b8-6123-4526-8373-83cbf32e3644.png "Pop-up Window") | 
 |:--:| 
-| ***Figure 9:*** *Pop-up window* |
+| ***Figure 10:*** *Pop-up window* |
 
 As of now, we only have **four** different infrastructures compatible with the Fragility Database:
 * Bridges
@@ -91,7 +91,7 @@ Expanding each feature layer will present different icons, shapes, and colors. E
 
 | ![image](https://user-images.githubusercontent.com/44957830/170355518-0c15352a-e76a-4c14-9cb2-11c8d39d8dea.png "ATM Class") | 
 |:--:| 
-| ***Figure 10:*** *Points of interest icon selected showing it's in the ATM class* | 
+| ***Figure 11:*** *Points of interest icon selected showing it's in the ATM class* | 
 
 ## Catalog Pane
 
