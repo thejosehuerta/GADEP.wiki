@@ -1,4 +1,3 @@
-# Sources
 This page lists the main sources we used to complete our project objectives (as described on the [front page of this repository](https://github.com/thejosehuerta/GADEP#what-this-project-does)) and outlines how we used each one. <p>
 
 ## List of Sources
