@@ -1,3 +1,5 @@
+This page goes over the requirements necessary to run and access this project on your machine.
+
 # Requirements 
 To run this project, you will need:
 * [ArcGIS Pro](https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview)
