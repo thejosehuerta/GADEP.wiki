@@ -1,6 +1,10 @@
 This page lists the main sources we used to complete our project objectives (as described on the [front page of this repository](https://github.com/thejosehuerta/GADEP#what-this-project-does)) and outlines how we used each one. <p>
 
 # List of Sources
+We can split our sources into two main sections:
+* Calculations - What sources we used to perform our calculations
+* Shapefiles - What sources we used to get our shapefiles
+
 ## Calculations
 To calculate the type of damage to be expected after a specific earthquake magnitude, we used: 
 * [The Fragility Function Viewer](https://clip.engr.oregonstate.edu/) [🔗](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#the-fragility-function-viewer)
