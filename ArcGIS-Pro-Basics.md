@@ -94,8 +94,42 @@ Expanding each feature layer will present different icons, shapes, and colors. E
 | ***Figure 11:*** *Points of interest icon selected showing it's in the ATM class* | 
 
 ## Catalog Pane
+For this project, we will only focus on two items in the Catalog pane:
+* Toolboxes
+* Databases
 
+### Toolboxes
+Toolboxes in ArcGIS Pro are containers that hold [models](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-model-tool.htm), [scripts](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm), and toolsets (which are containers themselves that can hold other models and scripts - like a folder). <p>
+For this project, we focused on creating **three** different toolboxes, each holding their own set of scripts:
+* [GADEP.tbx](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox)
+* [Other Tools.tbx](https://github.com/thejosehuerta/GADEP/wiki/Other-Tools-Toolbox)
+* [Setup Tools.tbx](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox)
 
+| ![image](https://user-images.githubusercontent.com/44957830/170374084-0b7ae4b0-0821-4d33-9c86-a39650509ddc.png "Toolboxes and Scripts") | 
+|:--:| 
+| ***Figure 12:*** *Toolboxes and their scripts* |
 
+For more information on each toolbox and their scripts, follow the links provided.
+
+### Databases
+In ArcGIS Pro it's possible to connect to different databases and create [geodatabases](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/what-is-a-geodatabase-.htm). <p>
+For this project, we have **four** geodatabases, each with their own purpose:
+* GADEP.gdb
+* Infrastructures.gdb
+* NetworkAnalysis.gdb
+* TransportationNetwork.gdb
+
+| ![image](https://user-images.githubusercontent.com/44957830/170383831-690afebd-ac9b-4d25-8ff2-a3d32a2ff205.png "Geodatabases") | 
+|:--:| 
+| ***Figure 13:*** *Geodatabases* |
+
+#### GADEP.gdb
+The GADEP geodatabase is our default geodatabase. This is denoted by the house icon.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170384009-b2dc3cf9-ea56-4309-8da8-647a1be04b3a.png "House Icon") | 
+|:--:| 
+| ***Figure 14:*** *GADEP.gdb house icon* |
+
+This geodatabase will hold our "Filtered" and "Points" feature classes. 
 
 
