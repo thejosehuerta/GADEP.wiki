@@ -14,7 +14,7 @@ There are **three** main sections to ArcGIS Pro:
 ## Ribbon
 ArcGIS Pro is a ribbon based program similar to Microsoft Office programs like Excel and Word. The ribbon will contain different tabs, each one containing different functions.
 
-| ![image](https://user-images.githubusercontent.com/44957830/170187722-2d01862e-4c43-4b9a-9681-95d1ad6808e0.png "Ribbon") | 
+| ![image](https://user-images.githubusercontent.com/44957830/170332512-0939c68d-e6a5-42a8-b986-fbf331157cc6.png "Ribbon") | 
 |:--:| 
 | ***Figure 2:*** *Ribbon* |
 
