@@ -94,13 +94,13 @@ Expanding each feature layer will present different icons, shapes, and colors. E
 | ***Figure 11:*** *Points of interest icon selected showing it's in the ATM class* | 
 
 ## Catalog Pane
-For this project, we will only focus on two items in the Catalog pane:
+In this project, we will only focus on two items in the Catalog pane:
 * Toolboxes
 * Databases
 
 ### Toolboxes
 Toolboxes in ArcGIS Pro are containers that hold [models](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-model-tool.htm), [scripts](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm), and toolsets (which are containers themselves that can hold other models and scripts - like a folder). <p>
-For this project, we focused on creating **three** different toolboxes, each holding their own set of scripts:
+Inthis project, we have **three** different toolboxes, each holding their own set of scripts:
 * [GADEP.tbx](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox)
 * [Other Tools.tbx](https://github.com/thejosehuerta/GADEP/wiki/Other-Tools-Toolbox)
 * [Setup Tools.tbx](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox)
@@ -113,7 +113,7 @@ For more information on each toolbox and their scripts, follow the links provide
 
 ### Databases
 In ArcGIS Pro it's possible to connect to different databases and create [geodatabases](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/what-is-a-geodatabase-.htm). <p>
-For this project, we have **four** geodatabases, each with their own purpose:
+In this project, we have **four** geodatabases, each with their own purpose:
 * GADEP.gdb
 * Infrastructures.gdb
 * NetworkAnalysis.gdb
