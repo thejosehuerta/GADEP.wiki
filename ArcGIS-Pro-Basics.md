@@ -67,7 +67,7 @@ The Contents pane in this project will contain two groups you can expand:
 | ***Figure 8:*** *Contents pane groups* |
 
 ### Infrastructures
-The Infrastructures group will contain the infrastructure [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database). When a feature layer is compatible with the Fragility Database, it means it can be used in the [Disaster Impact](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool) tool. To know what makes a feature layer compatible, visit the [Preparation For Disaster Impact]() tool page. <p>
+The Infrastructures group will contain the infrastructure [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database). When a feature layer is compatible with the Fragility Database, it means it can be used in the [Disaster Impact tool](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool). To know what makes a feature layer compatible, visit the [Preparation For Disaster Impact tool]() page. <p>
 Each feature layer contains a legend illustrating what color and shape to expect on the map. Each color describes what damage state the infrastructure will sustain given a specific earthquake magnitude.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170350164-f48be000-4796-4603-8c1e-462914d3f715.png "Infrastructures Legend") | 
@@ -144,7 +144,7 @@ The Infrastructures geodatabase will hold the feature classes for our infrastruc
 | ***Figure 16:*** *Infrastructures.gdb* |
 
 #### NetworkAnalysis.gdb
-The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [Disaster Route Analysis](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool) tool.
+The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [Disaster Route Analysis tools](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool).
 
 | ![image](https://user-images.githubusercontent.com/44957830/170414707-6c4425fc-66f8-433b-814a-c0dfaa95a53b.png "NetworkAnalysis.gdb") | 
 |:--:| 
