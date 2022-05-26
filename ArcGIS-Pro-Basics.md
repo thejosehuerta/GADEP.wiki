@@ -67,7 +67,7 @@ The Contents pane in this project will contain two groups you can expand:
 | ***Figure 8:*** *Contents pane groups* |
 
 ### Infrastructures
-The Infrastructures group will contain the infrastructure [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database). When a feature layer is compatible with the Fragility Database, it means it can be used in the [DisasterImpactTool](). To know what makes a feature layer compatible, visit the [PreparationForDisasterImpact tool page](). <p>
+The Infrastructures group will contain the infrastructure [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database). When a feature layer is compatible with the Fragility Database, it means it can be used in the [Disaster Impact tool](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool). To know what makes a feature layer compatible, visit the [Preparation For Disaster Impact tool page](). <p>
 Each feature layer contains a legend illustrating what color and shape to expect on the map. Each color describes what damage state the infrastructure will sustain given a specific earthquake magnitude.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170350164-f48be000-4796-4603-8c1e-462914d3f715.png "Infrastructures Legend") | 
@@ -134,7 +134,7 @@ This geodatabase will hold our "Filtered" and "Points" [feature classes](https:/
 | ***Figure 15:*** *"Filtered" and "Points" feature classes* |
 
 Feature classes are collections of geographical features and feature layers are how these features are represented on the map, i.e., as points, lines, or polygons. <p>
-In this case, these feature classes are not at anytime present on the map. Instead, the data in these feature classes are used in our calculations for the [DisasterImpact]() and [DisasterRouteAnalysis]() tools. 
+In this case, these feature classes are not at anytime present on the map. Instead, the data in these feature classes are used in our calculations for the [Disaster Impact](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool) and [Disaster Route Analysis](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool) tools. 
 
 #### Infrastructures.gdb
 The Infrastructures geodatabase will hold the feature classes for our infrastructures that are compatible with the Fragility Database.
@@ -144,7 +144,7 @@ The Infrastructures geodatabase will hold the feature classes for our infrastruc
 | ***Figure 16:*** *Infrastructures.gdb* |
 
 #### NetworkAnalysis.gdb
-The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [DisasterRouteAnalysis]() tool.
+The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [Disaster Route Analysis](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool) tool.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170414707-6c4425fc-66f8-433b-814a-c0dfaa95a53b.png "NetworkAnalysis.gdb") | 
 |:--:| 
