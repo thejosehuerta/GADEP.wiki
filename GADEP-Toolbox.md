@@ -22,7 +22,7 @@ This tool takes in **two** different parameters:
 * Earthquake Magnitude
 
 ### Feature Layer
-The Feature Layer parameter will take in one or multiple different feature classes present **only** in the [Infrastructures geodatabase](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#infrastructuresgdb). Feature classes in this geodatabase are compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database), meaning they will already contain the fields and values necessary to be used in this tool. <p>
+The Feature Layer parameter will take in one or multiple different feature classes present **only** in the [Infrastructures geodatabase](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#infrastructuresgdb). Feature classes in this geodatabase are compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database), meaning they will already contain the fields and values necessary to be used in this tool. Learn more about what makes a feature class compatible with the Fragility Database and this tool in the [Preparation For Disaster Impact tool]() page. <p>
 This parameter will contain two different dropdown arrows to select the infrastructures you want to use in this tool.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170428161-e84e3485-66e3-43bb-ba6a-1ffa70a7077a.png "Dropdown Arrows") | 
