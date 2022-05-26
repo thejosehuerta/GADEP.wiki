@@ -26,8 +26,10 @@ The Contents pane lists the elements in the layout: maps, groups, feature layers
 |:--:| 
 | ***Figure 3:*** *Contents pane* |
 
+These items can be rearranged. Whichever one is higher in the Drawing Order will be the most visible on the map.
+
 ## Map
-The Map section will contain the map that will display any icons, shapes, colors, lines, text, etc. There can be more than one map to a project, however, in this map, we are sticking to one. 
+The Map section will contain the map that will display any icons, shapes, colors, lines, text, etc. There can be more than one map to a project, however, in this project, we are sticking to one. 
 
 | ![image](https://user-images.githubusercontent.com/44957830/170359347-28832219-bb19-44f6-88a9-445b9fb89cac.png "ArcGIS Pro Map") | 
 |:--:| 
@@ -36,7 +38,7 @@ The Map section will contain the map that will display any icons, shapes, colors
 It is also possible to change the type of map that is shown by changing the basemap. To change the basemap:
 1. Click on the Map tab
 2. Click on Basemap
-3. Select basemap
+3. Select the basemap
 
 | ![image](https://user-images.githubusercontent.com/44957830/170360287-233bb67b-7bdc-4975-80b0-0db6b2f4d1a6.png "Change Basemap") | 
 |:--:| 
@@ -54,7 +56,6 @@ This section of ArcGIS Pro is unique as it can contain multiple panes.
 This project will require the use of all three sections. The most used panes will be the:
 * Contents pane
 * Catalog pane
-* Geoprocessing pane
 
 ## Contents Pane
 The Contents pane in this project will contain two groups you can expand:
@@ -87,7 +88,7 @@ As of now, we only have **four** different infrastructures compatible with the F
 
 ### GADEP Oregon Coast Data
 The GADEP Oregon Coast Data group will contain the shapefiles as listed in our [Data Sources](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#shapefiles-1) page. <p>
-Expanding each feature layer will present different icons, shapes, and colors. Each point represents the class of every feature layer.
+Expanding each feature layer will present different icons, shapes, and colors. Each point represents the class attribute of every feature layer.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170355518-0c15352a-e76a-4c14-9cb2-11c8d39d8dea.png "ATM Class") | 
 |:--:| 
@@ -126,6 +127,32 @@ The GADEP geodatabase is our default geodatabase. This is denoted by the house i
 |:--:| 
 | ***Figure 14:*** *GADEP.gdb house icon* |
 
-This geodatabase will hold our "Filtered" and "Points" feature classes. 
+This geodatabase will hold our "Filtered" and "Points" [feature classes](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/feature-class-basics.htm). 
 
+| ![image](https://user-images.githubusercontent.com/44957830/170408866-192cff00-5441-4207-b80a-30c73a4e0bf0.png "Filtered and Points Feature Classes") | 
+|:--:| 
+| ***Figure 15:*** *"Filtered" and "Points" feature classes* |
 
+Feature classes are collections of geographical features and feature layers are how these features are represented on the map, i.e., as points, lines, or polygons. <p>
+In this case, these feature classes are not at anytime present on the map. Instead, the data in these feature classes are used in our calculations for the [DisasterImpact]() and [DisasterRouteAnalysis]() tools. 
+
+#### Infrastructures.gdb
+The Infrastructures geodatabase will hold the feature classes for our infrastructures that are compatible with the Fragility Database.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170413854-62cf3d6f-ef6e-41b7-8172-6c7b36bd7c98.png "Infrastructures.gdb") | 
+|:--:| 
+| ***Figure 16:*** *Infrastructures.gdb* |
+
+#### NetworkAnalysis.gdb
+The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [DisasterRouteAnalysis]() tool.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170414707-6c4425fc-66f8-433b-814a-c0dfaa95a53b.png "NetworkAnalysis.gdb") | 
+|:--:| 
+| ***Figure 17:*** *NetworkAnalysis.gdb* |
+
+#### TransportationNetwork.gdb
+The TransportationNetwork geodatabase will hold the OregonNetwork [feature dataset](https://pro.arcgis.com/en/pro-app/latest/help/data/feature-datasets/feature-datasets-in-arcgis-pro.htm), which will contain the OregonNetworkDataset [network dataset](https://pro.arcgis.com/en/pro-app/latest/help/analysis/networks/what-is-network-dataset-.htm). The OregonNetworkDataset is composed of the roads from [ODOT](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#odot), and is what allows us to perform route analyses from and to different sets of points on the map.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170415848-1ed30f0f-1204-4cb3-a8fc-08795abfcc1a.png "NetworkAnalysis.gdb") | 
+|:--:| 
+| ***Figure 18:*** *NetworkAnalysis.gdb* |
