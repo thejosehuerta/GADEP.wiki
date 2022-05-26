@@ -30,7 +30,7 @@ This parameter will contain two different dropdown arrows to select the infrastr
 | ***Figure 3:*** *Feature Layer dropdown arrows* |
 
 To select one or multiple infrastructures:
-1. Click on one of the dropdowns (**preferably the top one, it allows multi-select**)
+1. Click on one of the dropdowns (**preferably the top one; it allows multi-select**)
 2. Make your selection(s) (or select the Toggle All Checkboxes option to select all)
 3. Click Add
 
