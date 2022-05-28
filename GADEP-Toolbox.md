@@ -9,7 +9,7 @@ The GADEP toolbox contains two script tools:
 |:--:| 
 | ***Figure 1:*** *GADEP.tbx contents* |
 
-## Disaster Impact Tool
+# Disaster Impact Tool
 The Disaster Impact tool is a [script (or geoprocessing)](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm) tool capable of calculating the disaster impact on one or multiple infrastructures given an earthquake magnitude.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170425488-a289a613-cbf4-440a-9c69-f7446fc7ab74.png "Disaster Impact Tool") | 
@@ -77,7 +77,7 @@ As the tool runs, messages are printed out as significant sections in the code a
 ## Results
 To see the results of the calculations on the map, we can click on the refresh button located on the lower right side of the map.
 
-| ![image](https://user-images.githubusercontent.com/44957830/170776539-be03be23-7fd4-4b95-95dc-cbf55d959130.png "Refresh Button") | 
+| ![image](https://user-images.githubusercontent.com/44957830/170807868-4fd2ccfa-7596-462f-acff-db841f1e990b.png "Refresh Button") | 
 |:--:| 
 | ***Figure 11:*** *Refresh button* |
 
@@ -94,29 +94,115 @@ Clicking on one of these points will produce a pop-up window describing its attr
 | ***Figure 14:*** *Bridge pop-up* |
 
 These values will be updated for every infrastructure selected in the Feature Layer parameter. <p>
-As a result, we have a tool capable of knowing what kind of damage to expect on specific infrastructures after an earthquake. 
+As a result, we know what kind of damage to expect on specific infrastructures after an earthquake. 
 
-## Disaster Route Analysis Tool
-The Disaster Route Analysis tool is a [script (or geoprocessing)](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm) tool capable of finding optimal routes between two different sets of points while avoiding any bridges that are too badly damaged. 
+# Disaster Route Analysis Tool
+The Disaster Route Analysis tool is a [script (or geoprocessing)](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm) tool capable of finding optimal routes between two different sets of points while avoiding any bridges that are too badly damaged. <p>
+This tool can be split into three sections:
+1. Disaster Impact Tool
+2. Starting & and end points
+3. Route Analysis
 
-| ![image](https://user-images.githubusercontent.com/44957830/170790870-8fc0250f-07dc-4b39-a50e-b267f622b12b.png "Disaster Route Analysis Tool") | 
+| ![image](https://user-images.githubusercontent.com/44957830/170808652-1007e488-9c00-4c98-b4b5-33d795c42530.png "Disaster Route Analysis Tool") | 
 |:--:| 
-| ***Figure 15:*** *Disaster Route Analysis tool* |
+| ***Figure 15:*** *Disaster Route Analysis tool and sections* |
 
-## Parameters
-This tool takes in **two** different parameters:
-* Feature Layer
-* Earthquake Magnitude
+## Example Scenario
+The best way to understand how to use this tool is through an example. <p>
+Let's say that we want to find the safest routes from **hotels** in Clatsop county, Oregon to the nearest **fire stations**.
 
-### Feature Layer
+| ![image](https://user-images.githubusercontent.com/44957830/170809517-51e3e4d5-c7c7-454b-8990-6a46dc1831fa.png "Routing Scenario") | 
+|:--:| 
+| ***Figure 16:*** *Routing scenario* |
+
+In **Figure 16**, the icons circled in **yellow** are the **hotels**. The nearest **fire station** is circled in **green**, and the **bridges** we must either avoid or cross are circled in **red**.
+
+## Disaster Impact Tool
+The first section is the Disaster Impact Tool section.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170808320-d5518986-e9de-4f04-93ba-1db6ff218abe.png "Disaster Impact Tool Section") | 
+|:--:| 
+| ***Figure 17:*** *Disaster Impact tool section* |
+
+### Run Disaster Impact Tool
+The first parameter for this tool is the Run Disaster Impact Tool checkmark box. This checkmark box is **checked by default**. It ensures that the Disaster Impact tool will be ran. <p>
+If you are running multiple routing scenarios back to back, running the Disaster Impact tool becomes obsolete. Therefore, that is why it's an option in this tool.
+
+### Earthquake Magnitude
+Exactly like the [Earthquake Magnitude](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#earthquake-magnitude) parameter in the [Disaster Impact tool](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool), the Earthquake Magnitude parameter for this tool has a dropdown containing different earthquake magnitudes to choose from.
+
+In this example, we want to see how an **earthquake magnitude of 9.0** is going to impact our routes from hotels to fire stations. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/170810159-1fca5d3b-ce1b-4a97-801f-65307c6b3c24.png "Earthquake magnitude of 9.0") | 
+|:--:| 
+| ***Figure 18:*** *Earthquake magnitude of 9.0 chosen* |
+
+
+## Starting & End Points
+The second section is where we'll put our starting and end points. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/170811136-cf7cd96e-b08e-4858-a8f9-8b9ff66775fd.png "Starting & End Points Section") | 
+|:--:| 
+| ***Figure 19:*** *Starting and end points section* |   
+
+### Starting Points (Incidents)
+The starting points (also known as incidents) parameter will accept a [feature layer](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) as its value. <p>
+For this project, any feature layer located in our [GADEP Oregon Coast Data](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#gadep-oregon-coast-data) group can be used. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/170811698-b5e1461f-93d2-4394-a9e9-0aaa7d58d2b6.png "GADEP Oregon Coast Data Group") | 
+|:--:| 
+| ***Figure 18:*** *GADEP Oregon Coast Data group* |
+
+In this case, both the **hotels** and **fire stations** belong to the **Points of Interest** feature layer. Therefore, this will be our selection for this parameter.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170811745-224dd92f-87f0-4e2b-be5e-9d2ff41058b9.png "Points of Interest Selected") | 
+|:--:| 
+| ***Figure 19:*** *Points of Interest selected* |
+
+### Incidents Filter
+To actually select the hotels as our starting points, we need to filter the Points of Interest feature layer. <p>
+Clicking on one of the hotels, we can see that it belongs to the "hotel" class.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170812028-225fe662-f5bb-426b-b29a-09be8d26af69.png "Hotel Class Attribute") | 
+|:--:| 
+| ***Figure 20:*** *Hotel class attribute* |
+
+Thus, we can use the Incidents Filter SQL expression builder to add this as a filter.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170812103-29a40808-33d9-4c26-ae5e-a6d3790994c7.png "Hotel Class Filter") | 
+|:--:| 
+| ***Figure 21:*** *Hotel class filter* |
+
+To filter this even further, we can also select the county of the hotels we're interested in. In this case we'll select Clatsop county.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170812373-b19b9467-c711-4149-812c-7b9bf3f7d227.png "Clatsop County Filter") | 
+|:--:| 
+| ***Figure 22:*** *Clatsop county filter* |
+
+The dropdown in the middle represents the relationship between the fields and values we're interested in.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170812462-1ce94848-841a-463c-8ff4-fa7595c90972.png "SQL Expression Middle Dropdown") | 
+|:--:| 
+| ***Figure 23:*** *SQL expression middle dropdown* |
+
+If you instead wanted to work with hotels **not equal to** Clatsop county, you would define this from this dropdown. 
+
+### End Points (Facilities)
+Exactly like the [Starting Points](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox/#starting-points-incidents) parameter, the End Points (also known as facilities) parameter will accept a feature layer as its parameter, and any feature layer located in our [GADEP Oregon Coast Data](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#gadep-oregon-coast-data) group can be used. <p>
+We will repeat the steps from the Starting Points parameter and select the Points of Interest feature layer.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170812734-0179aa32-90c5-45be-b032-d82e2ae9afc8.png "Points of Interest Selected") | 
+|:--:| 
+| ***Figure 24:*** *Points of Interest selected* |
+
+### Facilities Filter
+Similar to the [Incidents Filter](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox/#incidents-filter) parameter, to select the fire stations as our end points points, we need to filter the Points of Interest feature layer. <p>
+We can use the Facilities Filter SQL expression builder to add the "fire_station" class as a filter.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170812944-43921f4f-e9ce-49ec-98c6-74a9b3668a85.png "Fire Station Class Filter") | 
+|:--:| 
+| ***Figure 25:*** *Fire station class filter* |
 
 ### View Details
-When the tool is running, click on View Details to view the tool's progress.
-
-| ![image](https://user-images.githubusercontent.com/44957830/170773360-735ac35a-9e0f-43fc-864d-150a7b501d06.png "Tool Running") | ![image](https://user-images.githubusercontent.com/44957830/170772411-3b414744-cf5f-4e0a-940e-a3d8daedec87.png "Messages") |
-|:--:|:--:|
-| ***Figure 9:*** *Tool running* | ***Figure 10:*** *View Details messages* |
-
-As the tool runs, messages are printed out as significant sections in the code are reached. In this case, ure 10** stating that the simulation for each infrastructure was successful (meaning that the calculations were performed successfully).
 
 ## Results
