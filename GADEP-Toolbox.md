@@ -23,7 +23,7 @@ This tool takes in **two** different parameters:
 
 ### Feature Layer
 The Feature Layer parameter will take in one or multiple different feature classes present **only** in the [Infrastructures geodatabase](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#infrastructuresgdb). Feature classes in this geodatabase are compatible with the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database), meaning they will already contain the fields and values necessary to be used in this tool. Learn more about what makes a feature class compatible with the Fragility Database and this tool in the [Preparation For Disaster Impact tool]() page. <p>
-This parameter will contain two different dropdown arrows to select the infrastructures you want to use in this tool.
+This parameter will contain two different dropdown arrows to select the infrastructures.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170428161-e84e3485-66e3-43bb-ba6a-1ffa70a7077a.png "Dropdown Arrows") | 
 |:--:| 
@@ -51,7 +51,7 @@ The Earthquake Magnitude parameter has a dropdown arrow which will reveal **four
 |:--:| 
 | ***Figure 6:*** *Earthquake Magnitude parameter* |
 
-Every earthquake magnitude produces different data and variables that are going to be used in our calculations. For this project, our data was limited to these four magnitudes. <p>
+Every earthquake magnitude produces different data and variables. For this project, our data was limited to these four magnitudes. <p>
 Make your selection by clicking on it.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170767766-088cfbcf-0b4a-4b07-99ff-690045a7d431.png "Earthquake Magnitude Selection") | 
@@ -94,6 +94,7 @@ Clicking on one of these points will produce a pop-up window describing its attr
 | ***Figure 14:*** *Bridge pop-up* |
 
 These values will be updated for every infrastructure selected in the Feature Layer parameter. <p>
+From **Figure 14**, we can see that, in an earthquake magnitude of 9.0, we can expect this specific bridge to have a 99% probability of being slightly damaged. <p>
 As a result, we know what kind of damage to expect on specific infrastructures after an earthquake. 
 
 # Disaster Route Analysis Tool
@@ -126,7 +127,7 @@ The first section is the Disaster Impact Tool section.
 
 ### Run Disaster Impact Tool
 The first parameter for this tool is the Run Disaster Impact Tool checkmark box. This checkmark box is **checked by default**. It ensures that the Disaster Impact tool will be ran. <p>
-If you are running multiple routing scenarios back to back, running the Disaster Impact tool becomes obsolete. Therefore, that is why it's an option in this tool.
+If you are running multiple routing scenarios back to back with the same earthquake magnitude, running the Disaster Impact tool will return the same values over and over again. Therefore, that is why it's an option in this tool.
 
 ### Earthquake Magnitude
 Exactly like the [Earthquake Magnitude](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#earthquake-magnitude) parameter in the [Disaster Impact tool](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool), the Earthquake Magnitude parameter for this tool has a dropdown containing different earthquake magnitudes to choose from.
@@ -151,58 +152,100 @@ For this project, any feature layer located in our [GADEP Oregon Coast Data](htt
 
 | ![image](https://user-images.githubusercontent.com/44957830/170811698-b5e1461f-93d2-4394-a9e9-0aaa7d58d2b6.png "GADEP Oregon Coast Data Group") | 
 |:--:| 
-| ***Figure 18:*** *GADEP Oregon Coast Data group* |
+| ***Figure 20:*** *GADEP Oregon Coast Data group* |
 
 In this case, both the **hotels** and **fire stations** belong to the **Points of Interest** feature layer. Therefore, this will be our selection for this parameter.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170811745-224dd92f-87f0-4e2b-be5e-9d2ff41058b9.png "Points of Interest Selected") | 
 |:--:| 
-| ***Figure 19:*** *Points of Interest selected* |
+| ***Figure 21:*** *Points of Interest selected* |
 
 ### Incidents Filter
 To actually select the hotels as our starting points, we need to filter the Points of Interest feature layer. <p>
 Clicking on one of the hotels, we can see that it belongs to the "hotel" class.
 
-| ![image](https://user-images.githubusercontent.com/44957830/170812028-225fe662-f5bb-426b-b29a-09be8d26af69.png "Hotel Class Attribute") | 
+| ![image](https://user-images.githubusercontent.com/44957830/170813275-7cb921b6-def0-437d-8b6f-3b4006438a36.png "Hotel Class Attribute") | 
 |:--:| 
-| ***Figure 20:*** *Hotel class attribute* |
+| ***Figure 22:*** *Hotel class attribute* |
 
 Thus, we can use the Incidents Filter SQL expression builder to add this as a filter.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170812103-29a40808-33d9-4c26-ae5e-a6d3790994c7.png "Hotel Class Filter") | 
 |:--:| 
-| ***Figure 21:*** *Hotel class filter* |
+| ***Figure 23:*** *Hotel class filter* |
 
 To filter this even further, we can also select the county of the hotels we're interested in. In this case we'll select Clatsop county.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170812373-b19b9467-c711-4149-812c-7b9bf3f7d227.png "Clatsop County Filter") | 
 |:--:| 
-| ***Figure 22:*** *Clatsop county filter* |
+| ***Figure 24:*** *Clatsop county filter* |
 
-The dropdown in the middle represents the relationship between the fields and values we're interested in.
+Moreover, the dropdown in the middle represents the relationship between the fields and values we're interested in.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170812462-1ce94848-841a-463c-8ff4-fa7595c90972.png "SQL Expression Middle Dropdown") | 
 |:--:| 
-| ***Figure 23:*** *SQL expression middle dropdown* |
+| ***Figure 25:*** *SQL expression middle dropdown* |
 
-If you instead wanted to work with hotels **not equal to** Clatsop county, you would define this from this dropdown. 
+If you instead wanted to work with hotels **not** in Clatsop county, you would define this from the dropdown. 
 
 ### End Points (Facilities)
 Exactly like the [Starting Points](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox/#starting-points-incidents) parameter, the End Points (also known as facilities) parameter will accept a feature layer as its parameter, and any feature layer located in our [GADEP Oregon Coast Data](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#gadep-oregon-coast-data) group can be used. <p>
-We will repeat the steps from the Starting Points parameter and select the Points of Interest feature layer.
+We will repeat the steps from the Starting Points parameter and select the Points of Interest feature layer as our parameter.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170812734-0179aa32-90c5-45be-b032-d82e2ae9afc8.png "Points of Interest Selected") | 
 |:--:| 
-| ***Figure 24:*** *Points of Interest selected* |
+| ***Figure 26:*** *Points of Interest selected* |
 
 ### Facilities Filter
-Similar to the [Incidents Filter](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox/#incidents-filter) parameter, to select the fire stations as our end points points, we need to filter the Points of Interest feature layer. <p>
+Similar to the [Incidents Filter](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox/#incidents-filter) parameter, to select the fire stations as our end points, we need to filter the Points of Interest feature layer. <p>
 We can use the Facilities Filter SQL expression builder to add the "fire_station" class as a filter.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170812944-43921f4f-e9ce-49ec-98c6-74a9b3668a85.png "Fire Station Class Filter") | 
 |:--:| 
-| ***Figure 25:*** *Fire station class filter* |
+| ***Figure 27:*** *Fire station class filter* |
+
+## Route Analysis
+For the last section, we've set up everything we needed to prepare for the route analysis, and now we're adjusting the analysis itself.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170813635-dcb91015-0f49-4638-8bc7-0bfea232d14b.png "Route Analysis Section") | 
+|:--:| 
+| ***Figure 28:*** *Route analysis section* |
+
+### Number of Facilities
+The number of facilities is an optional parameter that can produce more than one route for _each_ starting point. For example, if we wanted to find the nearest _two_ fire stations for each hotel, we'd put a two. However, in this example, we’ll leave it blank which will result in one fire station found per hotel.
+
+### Analysis Name
+This tool ultimately produces a feature layer consisting of the found routes. Just like any other feature layer, it needs a name to describe its features or purpose. <p>
+For the sake of simplicity, we'll name it "Hotels to fire stations".
+
+| ![image](https://user-images.githubusercontent.com/44957830/170813983-d48c7828-72b5-4b5f-bd24-bb0ef5865113.png "Analysis Name") | 
+|:--:| 
+| ***Figure 29:*** *Analysis name* |
+
+## Running The Tool
+To run the tool, click on the Run button.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170768635-32f953fa-e3f3-4373-b7b5-af375f9d6f8f.png "Run Button") | 
+|:--:| 
+| ***Figure 30:*** *Run button* |
 
 ### View Details
+When the tool is running, click on View Details to view the tool's progress.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170773360-735ac35a-9e0f-43fc-864d-150a7b501d06.png "Tool Running") | ![image](https://user-images.githubusercontent.com/44957830/170814133-52307e7b-067a-405e-9954-6af0547347d8.png "Messages") |
+|:--:|:--:|
+| ***Figure 31:*** *Tool running* | ***Figure 32:*** *Messages* | 
+
+As the tool runs, messages are printed out as significant sections in the code are reached. **Figure 32** illustrates the messages to be expected.
 
 ## Results
+The results of analysis will be automatically displayed on the map.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170814832-e47bd5e8-9bf2-448f-b4ab-e12dacbb4f9a.png "Route Analysis Results") | 
+|:--:| 
+| ***Figure 33:*** *Route analysis results* |
+
+As denoted by the colored circles in **Figure 33**, the **yellow** circles are the **hotels**; our starting points. Each route produced is a unique color heading from the hotels to the nearest **fire stations**; our end points, circled in **green**. Every route produced avoids any **bridge** too badly damaged like the ones circled in **red**. <p>
+Any bridge with a damage state of _Slight_ or greater will be considered too badly damaged to safely go across, and therefore will be avoided in the analysis. <p>
+As a result, with the ability to select different feature layers as our starting and end points, and also have the flexibility to filter them, this tool is capable of finding optimal routes all while avoiding damaged bridges, resulting in a helpful tool for disaster planning.
+
