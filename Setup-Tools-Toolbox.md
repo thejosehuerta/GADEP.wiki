@@ -10,10 +10,10 @@ The Setup Tools toolbox contains one script tool:
 
 # Preparation For Disaster Impact
 The Preparation For Disaster Impact tool is a [script (or geoprocessing)](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm) tool with one purpose: preparing [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) for the [Disaster Impact tool](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool). <p>
-While the interface of this tool seeks to be simple, there are actually a number of complex parts moving in the background. These parts can be split into **three** main components:
-1. Preparation
-2. Calculations
-3. Output
+While the interface of this tool seeks to be simple, there are actually a number of complex parts moving in the background. These parts can be split into **three** main sections:
+1. Preparation [🔗](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox#preparation)
+2. Calculations [🔗](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox#calculations)
+3. Output [🔗](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox#output)
 
 | ![image](https://user-images.githubusercontent.com/44957830/170890431-4d7eeb1e-8b29-4dcd-8fde-72a8a064bffc.png "Preparation For Disaster Impact Tool") | 
 |:--:| 
