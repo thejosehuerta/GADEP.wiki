@@ -2,8 +2,8 @@ This page goes over the GADEP toolbox, its tools, and how they work.
 
 # GADEP.tbx Contents
 The GADEP toolbox contains two script tools:
-* Disaster Impact
-* Disaster Route Analysis
+* Disaster Impact [🔗](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool)
+* Disaster Route Analysis [🔗](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool)
 
 | ![image](https://user-images.githubusercontent.com/44957830/170425412-4fc92023-f97d-484f-a68e-42780f3b0b66.png "GADEP.tbx Contents") | 
 |:--:| 
