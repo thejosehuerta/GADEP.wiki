@@ -306,7 +306,7 @@ To actually transfer the PGA values from the `Bridges` attribute table (as shown
 | ***Figure 16:*** *BridgePGAs Excel table* |
 
 Then, using the [`read_excel`](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html?highlight=read_excel#pandas.read_excel) function from the [pandas](https://pandas.pydata.org/) library, we can read the `BridgePGAs` Excel table within a Python script that also allows us to perform the shortest distance calculation and transfer the right PGA values. <p>
-For the code to this, and an explanation on how the calculations are performed, visit the [PreparationForDisasterImpact tool page](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox#preparation-for-disaster-impact).
+For an explanation on how the calculations are performed, visit the [PreparationForDisasterImpact tool page](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox#preparation-for-disaster-impact).
 
 # Shapefiles
 For this project, the points and shapes seen on the map are from the following sources:
