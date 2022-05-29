@@ -27,29 +27,44 @@ Let's say that we want to perform a damage impact analysis on bridges near the O
 |:--:| 
 | ***Figure 3:*** *Bridges in Oregon* |
 
-While the Disaster Impact tool will be the tool we use to perform our damage impact analysis, it doesn't work for just _any_ feature layer. We'll need to use the Preparation For Disaster Impact tool to prepare the feature layer for the Disaster Impact tool.
+While the Disaster Impact tool will be the tool we use to perform our damage impact analysis, it doesn't work for just _any_ feature layer. **We'll need to use the Preparation For Disaster Impact tool to prepare the feature layer for the Disaster Impact tool**.
 
 ### Necessary Fields
-In order for a feature layer to be compatible with the Disaster Impact tool, it is required to have certain fields and values. These fields and their values will be read and updated by the Disaster Impact tool, ultimately resulting in the EP and damage state values we're looking for. <p> 
-If these fields and values are not present, the Preparation For Disaster Impact tool can add them.
+In order for a feature layer to be compatible with the Disaster Impact tool, it is required to have certain fields and values. These fields and their values will be read and updated by the Disaster Impact tool, ultimately resulting in the EP and damage state values we're looking for. 
 
-| Field     | Calculated? |
-|-----------|-------------|
-| M81_PGA   | Yes         |
-| M84_PGA   | Yes         |
-| M87_PGA   | Yes         |
-| M90_PGA   | Yes         |
-| Frag_no   | No          |
-| EP        | No          |
-| Hazard    | No          |
-| Damage    | No          |
-| IM        | No          |
-| LONG_CALC | Yes         |
-| LAT_CALC  | Yes         |
+| ![image](https://user-images.githubusercontent.com/44957830/170893766-255a0b33-8836-4ed8-94c6-8b28bb632f4f.png "Necessary Fields Table") | 
+|:--:| 
+| ***Figure 4:*** *Necessary fields table* |
 
-If a field is calculated, it means the tool is capable of calculating values for it. If a field is **not** calculated, a value will not be calculated for it (i.e., the field will be created, but no values will be added). <p>
+The fields shown in **Figure 4** will be the ones added to the feature layer after the tool is finished running successfully. If a field is calculated, it means the tool is capable of calculating values for it. If a field is **not** calculated, a value will not be calculated for it (i.e., the field will be created, but no values will be added). <p>
+
+These fields and values will be added and updated throughout the tool's three main sections.
 
 ## Preparation
+The first section is responsible for making sure everything is set up for the rest of the sections.
+
+| ![image](https://user-images.githubusercontent.com/44957830/170892836-f6c97006-8be2-40f3-b422-bccd0497cd6a.png "Bridges Selected") | 
+|:--:| 
+| ***Figure 5:*** *Preparation section with bridges selected* |
+
+### Input Feature
+The Input Feature parameter will take in a feature layer as its parameter. As shown in **Figure 5**, this is where we'll put in the Bridges feature layer.
+
+#### Infrastructures.gdb
+The first thing that will happen is a local copy of the feature layer will be created and added to the [Infrastructures geodatabase](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#infrastructures). <p>
+It's not uncommon to be working with feature layers that are hosted on a server, database, or ArcGIS Online. Subsequently, unless you are the creator of these feature layers, you normally won't have access to edit them. This includes the ability to add the fields and values we need. <p>
+By creating a local copy and adding it to the Infrastructures geodatabase, we'll have our own copy that we can edit all we want, and a dedicated location for it.
+
+#### Coordinates
+The next thing that will happen is the addition of the `LONG_CALC` (longitude calculated) and `LAT_CALC` (latitude calculated) fields. <p>
+The [Calculate Geometry Attributes](https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/calculate-geometry-attributes.htm) tool is used to find the latitude and longitude points (in decimal degrees) for each feature in the feature layer. <p>
+Some feature layers usually already contain some kind of coordinate points, however, the addition of these new fields and points ensure consistency which makes the later calculations easier.
+
+#### Remaining Fields
+ 
+
+
+
 
 ## Calculations
 
