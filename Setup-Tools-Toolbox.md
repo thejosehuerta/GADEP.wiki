@@ -9,3 +9,29 @@ The Setup Tools toolbox contains one script tool:
 | ***Figure 1:*** *Setup Tools.tbx contents* |
 
 # Preparation For Disaster Impact
+The Preparation For Disaster Impact tool is a [script (or geoprocessing)](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm) tool with one purpose: preparing [feature layers](https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/feature-layers.htm) for the [Disaster Impact tool](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool). 
+
+| ![image](https://user-images.githubusercontent.com/44957830/170887270-ac7454f0-5d20-49fa-abef-afc789fc2056.png "Preparation For Disaster Impact Tool") | 
+|:--:| 
+| ***Figure 2:*** *Preparation For Disaster Impact tool* |
+
+## Disaster Impact Tool Requirements
+In order for a feature layer to be compatible with the Disaster Impact tool, it is required to have certain fields and values. These fields and their values will be read and updated by the Disaster Impact tool, ultimately resulting in the EP and damage state values we're looking for. <p> 
+If these fields and values are not present, the Preparation For Disaster Impact tool can add them.
+
+| Field     | Calculated? |
+|-----------|-------------|
+| M81_PGA   | Can be      |
+| M84_PGA   | Can be      |
+| M87_PGA   | Can be      |
+| M90_PGA   | Can be      |
+| Frag_no   | No          |
+| EP        | No          |
+| Hazard    | No          |
+| Damage    | No          |
+| IM        | No          |
+| LONG_CALC | Yes         |
+| LAT_CALC  | Yes         |
+
+
+
