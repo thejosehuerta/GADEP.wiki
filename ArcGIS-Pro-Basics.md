@@ -144,7 +144,7 @@ The Infrastructures geodatabase will hold the feature classes for our infrastruc
 | ***Figure 16:*** *Infrastructures.gdb* |
 
 #### NetworkAnalysis.gdb
-The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [Disaster Route Analysis tools](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool).
+The NetworkAnalysis geodatabase will hold route analyses (if any) produced by the [Disaster Route Analysis tool].(https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-route-analysis-tool).
 
 | ![image](https://user-images.githubusercontent.com/44957830/170414707-6c4425fc-66f8-433b-814a-c0dfaa95a53b.png "NetworkAnalysis.gdb") | 
 |:--:| 
