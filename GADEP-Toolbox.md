@@ -100,9 +100,9 @@ As a result, we know what kind of damage to expect on specific infrastructures a
 # Disaster Route Analysis Tool
 The Disaster Route Analysis tool is a [script (or geoprocessing)](https://pro.arcgis.com/en/pro-app/latest/help/analysis/geoprocessing/basics/create-a-python-script-tool.htm) tool capable of finding optimal routes between two different sets of points while avoiding any bridges that are too badly damaged. <p>
 This tool can be split into three sections:
-1. Disaster Impact Tool
-2. Starting & and end points
-3. Route Analysis
+1. Disaster Impact Tool [🔗](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#disaster-impact-tool-1)
+2. Starting & and end points [🔗](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#starting--end-points)
+3. Route Analysis [🔗](https://github.com/thejosehuerta/GADEP/wiki/GADEP-Toolbox#route-analysis)
 
 | ![image](https://user-images.githubusercontent.com/44957830/170808652-1007e488-9c00-4c98-b4b5-33d795c42530.png "Disaster Route Analysis Tool") | 
 |:--:| 
@@ -137,7 +137,6 @@ In this example, we want to see how an **earthquake magnitude of 9.0** is going 
 | ![image](https://user-images.githubusercontent.com/44957830/170810159-1fca5d3b-ce1b-4a97-801f-65307c6b3c24.png "Earthquake magnitude of 9.0") | 
 |:--:| 
 | ***Figure 18:*** *Earthquake magnitude of 9.0 chosen* |
-
 
 ## Starting & End Points
 The second section is where we'll put our starting and end points. 
