@@ -179,7 +179,7 @@ Let's say we have a bridge in Seaside, Oregon, and we want to calculate the dama
 |:--:| 
 | ***Figure 9:*** *Satellite image of a bridge in Seaside, OR* |
 
-1. First, we need to know what fragility probabilistic distribution function to use. In the Fragility Database, there is a `Fragility_no` field that acts as an index for every fragility function in the database. For this specific bridge, we are using fragility function number **639**. <br>
+1. First, we need to know what fragility probabilistic distribution function to use. In the Fragility Database, there is a `Fragility_no` [(fragility number)](https://github.com/thejosehuerta/GADEP/wiki/Setup-Tools-Toolbox#fragility--numbers) field that acts as an index for every fragility function in the database. For this specific bridge, we are using fragility function number **639**. <br>
 ![image](https://user-images.githubusercontent.com/44957830/169206223-dc5114ca-1612-4d03-ab2f-af7fe7f14dad.png) <p>
 Looking at this fragility function in the Fragility Function Viewer, we can see that we'll be using the **lognormal** fragility probabilistic distribution function. <br>
 ![image](https://user-images.githubusercontent.com/44957830/169206554-97b7a70b-6561-4d61-9f3d-b1b19990632a.png)
