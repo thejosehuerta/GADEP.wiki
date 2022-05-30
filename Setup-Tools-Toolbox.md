@@ -32,7 +32,6 @@ While the Disaster Impact tool will be the tool we use to perform our damage imp
 ### Necessary Fields
 In order for a feature layer to be compatible with the Disaster Impact tool, it is required to have certain fields and values. These fields and their values will be read and updated by the Disaster Impact tool, ultimately resulting in the EP and damage state values we're looking for. 
 
-
 | ![image](https://user-images.githubusercontent.com/44957830/171042383-c9b97f0f-ef48-4d25-98d5-11343e3fb9cd.png "Necessary Fields Table") | 
 |:--:| 
 | ***Figure 4:*** *Necessary fields table* |
@@ -66,7 +65,25 @@ Some feature layers usually already contain some kind of coordinate points, howe
 The [Add Field tool](https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/add-field.htm) is used to add the remaining fields as shown in **Figure 4** to the feature class. 
 
 #### Fragility  Numbers
-The `Frag_no` field is short for "fragility numbers".
+The `Frag_no` field is short for "fragility number". Per **Figure 4**, this field is a part of the fields being added to the feature class. However, it is the only field that will require **you** to update its values. <p>
+
+In the [Fragility Database](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-database), the `Fragility_no` field uniquely identifies each record in the table. It also contains a `Metadata_description` field which briefly describes the type of infrastructure in the `Infrastructure_subclass`. 
+
+| ![image](https://user-images.githubusercontent.com/44957830/171047521-708eaf6f-7841-4701-b366-7622b16c307e.png "Metadata_description and Infrastructure_subclass Fields") | 
+|:--:| 
+| ***Figure 6:*** *Metadata_description and Infrastructure_subclass fields* |
+
+The `Infrastructure_subclass` field will contain every type of infrastructure that we have [fragility functions](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#fragility-functions) for. Looking at the [Infrastructures geodatabase](https://github.com/thejosehuerta/GADEP/wiki/ArcGIS-Pro-Basics#infrastructuresgdb), we can see all four infrastructures that we have in our project. You won't have to worry about finding fragility numbers for these. <p>
+
+However, **if you want to add new infrastructures to the project**, you will have to add the fragility numbers yourself. To do this:
+1. Run the Preparation For Disaster Impact tool using the new infrastructure as the parameter,
+2. Find the new infrastructure in the `Infrastructure_subclass` field in the Fragility Database,
+3. Look at its metadata in the `Metadata_description` field.
+4. Compare the metadata to the new infrastructure's attributes (e.g., if the new infrastructure is a water storage tank, it should have some field describing what material it's made out of, e.g., wood, steel)
+5. Try and match a fragility number for every record in the new infrastructure's attribute table. 
+6. Either fill in these fragility numbers manually or programmatically by [calculating](https://pro.arcgis.com/en/pro-app/latest/help/data/tables/fundamentals-of-field-calculations.htm) the `Frag_no` field.
+
+The reason this process is more manual than everything else is because unfortunately the metadata in the Fragility Database is not very descriptive. Plus, it's not guaranteed that the infrastructure feature layer/class is going to have very descriptive information either. 
 
 ## Calculations
 In the Calculations section, [PGA](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#pga-peak-ground-acceleration) values are calculated for each earthquake magnitude:
@@ -83,7 +100,7 @@ These calculations are only done if the Calculate PGA Values checkmark box is ch
 
 | ![image](https://user-images.githubusercontent.com/44957830/170895433-426ebb2a-3d86-47c5-a937-90e63976d06d.png "Calculate PGA Values") | 
 |:--:| 
-| ***Figure 6:*** *Calculate PGA Values* |
+| ***Figure 7:*** *Calculate PGA Values* |
 
 #### BridgePGAs
 In this repository, we have an Excel file titled [`BridgePGAs`](https://github.com/thejosehuerta/GADEP/tree/main/PGA%20Values). It contains latitude and longitude coordinates for every bridge in [OHELP](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources/#ohelp). It also contains PGA values for each earthquake magnitude.<p>
@@ -118,7 +135,7 @@ Lastly, the last section handles the optional possibility of clipping our featur
 
 | ![image](https://user-images.githubusercontent.com/44957830/170897777-4d62f7aa-9408-42c3-859b-cdaf96faf02e.png "Output Section") | 
 |:--:| 
-| ***Figure 7:*** *Output section* |
+| ***Figure 8:*** *Output section* |
 
 ### Clip Feature?
 By default, the Clip Feature? checkmark box is unchecked. Checking it unhides the parameter below it called Clip Features. 
@@ -129,14 +146,14 @@ In this case, at this point we finally have the fields and values we need for we
 
 | ![image](https://user-images.githubusercontent.com/44957830/170897669-866f1168-9fa9-461f-a28a-40729d460fce.png "GADEP Counties Feature Layer") | 
 |:--:| 
-| ***Figure 8:*** *GADEP Counties feature layer* |
+| ***Figure 9:*** *GADEP Counties feature layer* |
 
-From **Figure 8**, we can see the wells in the counties we want to focus on, and the wells outside of them. <p>
+From **Figure 9**, we can see the wells in the counties we want to focus on, and the wells outside of them. <p>
 Using the Clip Features parameter, we can select the GADEP Counties feature layer to use them to clip the Water Wells feature class.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170897859-9808490e-3266-4fe4-a2f5-f151ba876b20.png "GADEP Counties Selected") | 
 |:--:| 
-| ***Figure 9:*** *GADEP Counties selected* |
+| ***Figure 10:*** *GADEP Counties selected* |
 
 Now we have everything to run the tool.
 
@@ -145,28 +162,28 @@ To run the tool, click on the Run button.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170768635-32f953fa-e3f3-4373-b7b5-af375f9d6f8f.png "Run Button") | 
 |:--:| 
-| ***Figure 10:*** *Run button* |
+| ***Figure 11:*** *Run button* |
 
 ### View Details
 When the tool is running, click on View Details to view the tool's progress.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170773360-735ac35a-9e0f-43fc-864d-150a7b501d06.png "Tool Running") | ![image](https://user-images.githubusercontent.com/44957830/170898078-5189fddf-5483-42ed-9a3e-cbf17143ceae.png "Messages") |
 |:--:|:--:|
-| ***Figure 11:*** *Tool running* | ***Figure 12:*** *View Details messages* |
+| ***Figure 12:*** *Tool running* | ***Figure 13:*** *View Details messages* |
 
-As the tool runs, messages are printed out as significant sections in the code are reached. **Figure 12** illustrates the messages to be expected.
+As the tool runs, messages are printed out as significant sections in the code are reached. **Figure 13** illustrates the messages to be expected.
 
 ## Results
 The results of the tool will be named after the feature layer (without any spaces) in the Infrastructures geodatabase.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170899051-2af908d3-bd8f-47f5-b3e5-29df700f149b.png "WaterWells In Infrastructures.gdb") | 
 |:--:| 
-| ***Figure 13:*** *WaterWells in Infrastrucutres.gdb* |
+| ***Figure 14:*** *WaterWells in Infrastrucutres.gdb* |
 
 As mentioned before, because a copy feature class is created, it will not be automatically added to the map. Therefore, to see the see the results of the clip, it'll need to be added manually.
 
 | ![image](https://user-images.githubusercontent.com/44957830/170899361-a7b6ab67-ee8f-4022-8197-f9afd2536e16.png "Add To Map Option") | ![image](https://user-images.githubusercontent.com/44957830/170899401-73da0794-b177-4055-8ce1-10e4c1ea5713.png "Clipped Water Wells") |
 |:--:|:--:|
-| ***Figure 14:*** *Add to map option* | ***Figure 15:*** *Clipped water wells* |
+| ***Figure 15:*** *Add to map option* | ***Figure 15:*** *Clipped water wells* |
 
 Now that the feature class is added to the Infrastructures geodatabase, **it is ready to be used in the Disaster Impact tool**.
