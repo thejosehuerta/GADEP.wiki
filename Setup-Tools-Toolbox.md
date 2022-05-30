@@ -32,7 +32,8 @@ While the Disaster Impact tool will be the tool we use to perform our damage imp
 ### Necessary Fields
 In order for a feature layer to be compatible with the Disaster Impact tool, it is required to have certain fields and values. These fields and their values will be read and updated by the Disaster Impact tool, ultimately resulting in the EP and damage state values we're looking for. 
 
-| ![image](https://user-images.githubusercontent.com/44957830/170893766-255a0b33-8836-4ed8-94c6-8b28bb632f4f.png "Necessary Fields Table") | 
+
+| ![image](https://user-images.githubusercontent.com/44957830/171042383-c9b97f0f-ef48-4d25-98d5-11343e3fb9cd.png "Necessary Fields Table") | 
 |:--:| 
 | ***Figure 4:*** *Necessary fields table* |
 
@@ -63,6 +64,9 @@ Some feature layers usually already contain some kind of coordinate points, howe
 
 #### Remaining Fields
 The [Add Field tool](https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/add-field.htm) is used to add the remaining fields as shown in **Figure 4** to the feature class. 
+
+#### Fragility  Numbers
+The `Frag_no` field is short for "fragility numbers".
 
 ## Calculations
 In the Calculations section, [PGA](https://github.com/thejosehuerta/GADEP/wiki/Data-Sources#pga-peak-ground-acceleration) values are calculated for each earthquake magnitude:
