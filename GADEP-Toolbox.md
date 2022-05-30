@@ -231,9 +231,9 @@ To run the tool, click on the Run button.
 ### View Details
 When the tool is running, click on View Details to view the tool's progress.
 
-| ![image](https://user-images.githubusercontent.com/44957830/170773360-735ac35a-9e0f-43fc-864d-150a7b501d06.png "Tool Running") | ![image](https://user-images.githubusercontent.com/44957830/170814133-52307e7b-067a-405e-9954-6af0547347d8.png "View Details messages") |
+| ![image](https://user-images.githubusercontent.com/44957830/170773360-735ac35a-9e0f-43fc-864d-150a7b501d06.png "Tool Running") | ![image](https://user-images.githubusercontent.com/44957830/170814133-52307e7b-067a-405e-9954-6af0547347d8.png "Messages") |
 |:--:|:--:|
-| ***Figure 31:*** *Tool running* | ***Figure 32:*** *Messages* | 
+| ***Figure 31:*** *Tool running* | ***Figure 32:*** *View Details messages* | 
 
 As the tool runs, messages are printed out as significant sections in the code are reached. **Figure 32** illustrates the messages to be expected.
 
