@@ -28,4 +28,9 @@ The recovery operations after a disaster are complex, time-consuming, and critic
 <th><img src="https://user-images.githubusercontent.com/44957830/166859023-9492d089-f43c-4587-bb6f-03f326621395.png" width="100%"</img></th> 
 <th><img src="https://user-images.githubusercontent.com/44957830/166859188-6234de96-abd5-4c4d-9191-62a2e68e1663.png" width="100%"</img></th> 
 <th><img src="https://user-images.githubusercontent.com/44957830/166859430-fd36dc79-4d68-4f3f-87e6-bd9e2b63d38c.png" width="100%"</img></th> 
-<th><img src="https://user-images.githubusercontent.com/44957830/166859358-0944d297-f3d1-42a6-a032-81d2d0c3503a.png" width="100%"</img></th>  
+<th><img src="https://user-images.githubusercontent.com/44957830/166859358-0944d297-f3d1-42a6-a032-81d2d0c3503a.png" width="100%"</img></th> 
+</tr>
+</table>
+
+## Case Studies
+- [[Case-Studies/OSU-Thesis-Evacuation-Planning-Costa|OSU Thesis – Evacuation Planning (Costa)]] 
