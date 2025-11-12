@@ -32,5 +32,7 @@ The recovery operations after a disaster are complex, time-consuming, and critic
 </tr>
 </table>
 
-## Case Studies
-- [[Case-Studies/OSU-Thesis-Evacuation-Planning-Costa|OSU Thesis – Evacuation Planning (Costa)]] 
+# Applications & Case Studies
+
+- **OSU M.S. thesis (Costa, 2022):** GADEP applied to evacuation planning for Cascadia scenarios.  
+  See the **[wiki case study](https://github.com/thejosehuerta/GADEP/wiki/Case-Studies/OSU-Thesis-Evacuation-Planning-Costa)** and **[thesis (permalink)](https://ir.library.oregonstate.edu/concern/graduate_projects/gh93h7899)**.
